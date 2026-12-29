@@ -1,0 +1,103 @@
+{
+  "name": "Suchindra Koushik",
+  "full_name": "M S Suchindra Datta Koushik",
+  "initials": "SK",
+  "headline": "Data & Backend Engineer — SQL, Python, Snowflake, dbt, Data Quality & Pipeline Reliability",
+  "role_label": "Data & Backend Engineer",
+  "location": "Bengaluru, India",
+  "email": "suchindra.formal@outlook.com",
+  "github": "https://github.com/dattskoushik",
+  "linkedin": "https://linkedin.com/in/suchindrakoushik",
+  "resume_pdf": "assets/resume/resume_.pdf",
+  "summary": "Data and backend engineer owning batch ETL/ELT pipelines, schema contracts, and query performance across Python, SQL, Snowflake, dbt, and PostgreSQL. I design idempotent stages with explicit quarantine paths so retries never duplicate rows and bad upstream payloads fail loud instead of corrupting warehouse tables.",
+  "about_paragraphs": [
+    "I design and operate batch pipelines, ingestion APIs, and warehouse models using Python, SQL, Apache Spark, Snowflake, and dbt. My focus is production durability: idempotent MERGE semantics, explicit schema contracts, and deterministic backfills.",
+    "Most pipeline incidents stem from silent schema drift, unbounded retries, or skewed joins. I push validation to the ingestion edge, route malformed payloads to dead-letter storage, and profile execution plans before scaling compute.",
+    "I target Bengaluru-based Data Engineering and Big Data SDET roles focused on warehouse reliability, data contract enforcement, and backend services built in Python and SQL."
+  ],
+  "hero_tags": [
+    "Python",
+    "SQL",
+    "Snowflake",
+    "dbt",
+    "Data Quality"
+  ],
+  "principles": [
+    {
+      "title": "Reliability & Idempotency",
+      "description": "Pipelines fail mid-run. Every stage uses deterministic keys and transactional upserts or MERGE operations so replays overwrite safely instead of duplicating records."
+    },
+    {
+      "title": "Data Contracts & Quality",
+      "description": "Silent corruption costs more than a halted batch. Enforce Pydantic or schema checks at ingestion, assert uniqueness and null gates in dbt, and quarantine poison-pill rows."
+    },
+    {
+      "title": "Operational Simplicity",
+      "description": "Fix query plans, partitioning, and indexes before adding clusters. Keep schemas, DAGs, and runbooks readable enough for an on-call engineer to debug at 03:00."
+    }
+  ],
+  "roles": [
+    {
+      "title": "Data Engineer",
+      "company": "Clarivate",
+      "period": "2021 — Present",
+      "note": "Role entry extracted from prior resume.html; reconcile dates and title against assets/resume/resume_.pdf before publishing.",
+      "highlights": [
+        "Built and operated batch ETL/ELT pipelines in Python and Apache Spark loading terabytes of daily records into warehouse tables; exact daily volume and SLA attainment: [INSERT VERIFIED METRIC].",
+        "Replaced blind retry loops with idempotent merge/upsert stages and dead-letter quarantine paths, preventing duplicate loads across [INSERT VERIFIED METRIC] monthly pipeline runs.",
+        "Defined upstream/downstream schema contracts and automated data quality checks with product and analytics teams, cutting silent schema-drift incidents by [INSERT VERIFIED METRIC].",
+        "Profiled slow PostgreSQL queries via EXPLAIN ANALYZE and added targeted indexes and partitioning, reducing p95 analytical latency by [INSERT VERIFIED METRIC]."
+      ]
+    },
+    {
+      "title": "Software Engineer II",
+      "company": "Dell Technologies",
+      "location": "Bengaluru",
+      "period": "June 2019 — February 2024",
+      "note": "Dates and quantified metrics reconciled with assets/resume/resume_.pdf (prior resume.html listed 2018 — 2021).",
+      "highlights": [
+        "Built RESTful PowerProtect agent services in Python (FastAPI, Flask) for asset discovery, backup, and restore workflows, backed by SQLite metadata storage and Elasticsearch indexing.",
+        "Refactored the Oracle app-agent codebase to remove redundant modules, reducing code duplication by 40%.",
+        "Authored Python lifecycle automation libraries for backup, recovery, and upgrade operations, improving operational efficiency by 50% and expanding test coverage by 80%.",
+        "Integrated AWS EC2, S3, Lambda, and API Gateway services and implemented custom search APIs querying Snowflake and Databricks sources; p95 API latency: [INSERT VERIFIED METRIC].",
+        "Automated build and deployment workflows with Jenkins and Docker, and profiled distributed component I/O bottlenecks; release cycle time delta: [INSERT VERIFIED METRIC]."
+      ]
+    }
+  ],
+  "core_stack": [
+    {
+      "category": "Languages & Querying",
+      "items": ["Python", "SQL", "Go", "Bash", "Java"]
+    },
+    {
+      "category": "Data Platforms & Modeling",
+      "items": ["Snowflake", "dbt", "Apache Spark / PySpark", "Kafka", "Airflow", "ETL / ELT"]
+    },
+    {
+      "category": "Storage & Search",
+      "items": ["PostgreSQL", "SQLite", "Elasticsearch", "MongoDB", "Redis", "Delta Lake"]
+    },
+    {
+      "category": "Data Quality & Reliability",
+      "items": ["Pydantic V2", "pytest", "Data Contracts", "Idempotent Backfills", "DLQ Quarantine"]
+    },
+    {
+      "category": "Backend & Infrastructure",
+      "items": ["FastAPI", "Flask", "AWS (S3, Lambda, EC2, RDS, API Gateway)", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "Jenkins"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master's in Communication Networks",
+      "institution": "National Institute of Technology, Karnataka (NITK)",
+      "period": "Aug 2018 — Jun 2020",
+      "details": "CGPA: 8.3/10"
+    },
+    {
+      "degree": "B.E. in Electronics and Communications",
+      "institution": "Ramaiah Institute of Technology, Bengaluru",
+      "period": "Jun 2013 — Jun 2017",
+      "details": "CGPA: 9.0/10"
+    }
+  ]
+}

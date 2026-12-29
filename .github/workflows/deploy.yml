@@ -2,7 +2,9 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -20,30 +22,37 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-          cache: 'pip'
-      
+          python-version: "3.12"
+          cache: "pip"
+
       - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-      
-      - name: Generate static pages
-        run: |
-          python scripts/build_static.py
-      
+        run: python -m pip install -r requirements.txt
+
+      - name: Build static site into dist/
+        run: python scripts/build_static.py
+
+      - name: Validate build and content contracts
+        run: python scripts/build_static.py --validate
+
+      - name: Run pytest contract suite
+        run: pytest -v
+
       - name: Setup Pages
-        uses: actions/configure-pages@v4
-      
-      - name: Upload artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
-  
+          path: "dist"
+
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

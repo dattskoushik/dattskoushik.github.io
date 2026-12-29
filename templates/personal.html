@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block head_extra %}
+<style>
+  .poem-lines {
+    font-style: italic;
+    white-space: pre-line;
+    color: var(--muted-foreground);
+    line-height: 1.8;
+    margin: 0.5rem 0;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<header style="border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 2rem;">
+  <h1 style="margin: 0 0 0.35rem 0;">Personal</h1>
+  <p class="text-muted" style="margin: 0;">
+    Photography and short poems kept off the main engineering navigation.
+  </p>
+</header>
+
+<section class="section-spacing">
+  <h2 class="section-heading">Poetry</h2>
+  <div class="grid-2-col">
+    {% if poems %}
+      {% for poem in poems %}
+      <article class="card">
+        <h3 style="margin: 0 0 0.35rem 0;">{{ poem.title }}</h3>
+        <p class="poem-lines">{{ poem.lines | join('\n') }}</p>
+        <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted-foreground);">— {{ poem.date }}</span>
+      </article>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted">No poems published yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section-spacing" style="margin-bottom: 0;">
+  <h2 class="section-heading">Photography</h2>
+  <div class="grid-3-col">
+    {% if real_photos %}
+      {% for photo in real_photos %}
+      <figure class="card" style="margin: 0;">
+        <img
+          src="{{ photo.thumbnail or photo.path }}"
+          alt="{{ photo.caption }}"
+          loading="lazy"
+          style="width: 100%; border-radius: 4px; display: block;"
+        />
+        <figcaption style="font-size: 0.82rem; color: var(--muted-foreground); margin-top: 0.5rem;">
+          {{ photo.caption }}
+        </figcaption>
+      </figure>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted">Gallery images are pending upload.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

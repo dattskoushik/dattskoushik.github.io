@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+{% block head_extra %}
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 768px) {
+    .spec-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .spec-item {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+  }
+  .spec-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    margin-bottom: 0.35rem;
+    display: block;
+  }
+  .spec-item p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted-foreground);
+    line-height: 1.55;
+  }
+  ot-tabs [role="tablist"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  ot-tabs [role="tab"] {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    cursor: pointer;
+    padding: 0.4rem 0.75rem;
+    border-radius: 4px;
+  }
+  ot-tabs [role="tab"][aria-selected="true"] {
+    color: var(--primary);
+    border-color: var(--border);
+    background: var(--code-bg);
+  }
+  dialog#cmd-k-modal {
+    background: var(--card);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    max-width: 40rem;
+    width: 90%;
+    padding: 1.25rem;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<header style="margin-bottom: 2rem;">
+  <h1 style="font-size: 2.25rem; font-weight: 700; margin: 0 0 0.5rem 0;">
+    Systems &amp; Post-Mortems
+  </h1>
+  <p class="text-muted" style="margin: 0 0 1rem 0; max-width: 48rem;">
+    Data pipelines, incident forensics, failure modes, and architectural trade-offs rendered directly from <code>data/projects.json</code>.
+  </p>
+  <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted-foreground);">
+    &gt; Press
+    <kbd style="background: var(--code-bg); padding: 0.1rem 0.4rem; border-radius: 4px; border: 1px solid var(--border);">Cmd+K</kbd>
+    / <kbd style="background: var(--code-bg); padding: 0.1rem 0.4rem; border-radius: 4px; border: 1px solid var(--border);">Ctrl+K</kbd>
+    to filter by stack or tag
+  </div>
+</header>
+
+<div style="display: flex; flex-direction: column; gap: 2rem;">
+  {% for project in projects %}
+  <article
+    id="{{ project.slug }}"
+    class="card project-card"
+    data-tags="{{ project.tags | join(' ') }} {{ project.stack | join(' ') | lower }}"
+  >
+    <header>
+      <div class="tag-row" style="margin-bottom: 0.75rem;">
+        <span class="badge">{{ project.category }}</span>
+        {% for tech in project.stack %}
+        <span class="chip">{{ tech }}</span>
+        {% endfor %}
+      </div>
+      <h2 style="font-size: 1.55rem; margin: 0 0 0.4rem 0;">{{ project.title }}</h2>
+      <p style="color: var(--muted-foreground); font-size: 0.92rem; margin: 0;">
+        {{ project.summary }}
+      </p>
+    </header>
+
+    <div class="spec-grid">
+      <div class="spec-item">
+        <span class="spec-label">Problem</span>
+        <p>{{ project.problem }}</p>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Architecture</span>
+        <p>{{ project.architecture }}</p>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Failure Mode Handled</span>
+        <p>{{ project.failure_mode_handled }}</p>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Benchmark</span>
+        <p style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--foreground);">{{ project.benchmark }}</p>
+      </div>
+    </div>
+
+    <ot-tabs>
+      <div role="tablist" aria-label="Details for {{ project.title }}">
+        <button role="tab" aria-selected="true">[1. ASCII Diagram]</button>
+        {% if project.root_cause or project.code_snippet %}
+        <button role="tab" aria-selected="false">[2. Root Cause &amp; Fix]</button>
+        {% endif %}
+        {% if project.recovery_note or project.recovery_snippet %}
+        <button role="tab" aria-selected="false">[3. Recovery &amp; Verification]</button>
+        {% endif %}
+      </div>
+
+      <div role="tabpanel">
+        <pre class="code-block"><code>{{ project.diagram_ascii }}</code></pre>
+      </div>
+
+      {% if project.root_cause or project.code_snippet %}
+      <div role="tabpanel" hidden>
+        {% if project.root_cause %}
+        <p style="color: var(--muted-foreground); font-size: 0.9rem; margin: 0;">
+          <strong style="color: var(--foreground);">Root Cause:</strong> {{ project.root_cause }}
+        </p>
+        {% endif %}
+        {% if project.code_snippet %}
+        <pre class="code-block"><code>{{ project.code_snippet }}</code></pre>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% if project.recovery_note or project.recovery_snippet %}
+      <div role="tabpanel" hidden>
+        {% if project.recovery_note %}
+        <p style="color: var(--muted-foreground); font-size: 0.9rem; margin: 0;">
+          <strong style="color: var(--foreground);">Recovery:</strong> {{ project.recovery_note }}
+        </p>
+        {% endif %}
+        {% if project.recovery_snippet %}
+        <pre class="code-block"><code>{{ project.recovery_snippet }}</code></pre>
+        {% endif %}
+      </div>
+      {% endif %}
+    </ot-tabs>
+
+    <footer style="display: flex; justify-content: flex-end;">
+      <a
+        href="{{ project.repo_url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="button small outline btn-outline"
+        >View Repository &rarr;</a
+      >
+    </footer>
+  </article>
+  {% endfor %}
+</div>
+
+<dialog id="cmd-k-modal">
+  <div style="display: flex; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 0.9rem;">
+    <span style="color: var(--primary); margin-right: 0.5rem; font-family: var(--font-mono);">&gt;</span>
+    <input
+      type="text"
+      id="cmd-k-input"
+      placeholder="Filter projects by tag or keyword (e.g. #kafka, #dbt)"
+      style="width: 100%; background: transparent; border: none; color: var(--foreground); font-family: var(--font-mono); font-size: 0.95rem; outline: none;"
+    />
+  </div>
+  <div class="tag-row" style="margin-bottom: 0.9rem;">
+    {% for tag in all_tags %}
+    <button type="button" class="cmd-tag chip" data-tag="{{ tag }}" style="cursor: pointer;">#{{ tag }}</button>
+    {% endfor %}
+  </div>
+  <p id="cmd-k-results-msg" style="font-size: 0.85rem; color: var(--muted-foreground); display: none; margin: 0 0 0.75rem 0;"></p>
+  <button
+    type="button"
+    onclick="document.getElementById('cmd-k-modal').close()"
+    class="btn-outline"
+    style="padding: 0.35rem 0.75rem; font-size: 0.78rem; cursor: pointer;"
+  >
+    [Esc] Close
+  </button>
+</dialog>
+{% endblock %}
+
+{% block footer_scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("cmd-k-modal");
+    const input = document.getElementById("cmd-k-input");
+    const cards = document.querySelectorAll(".project-card");
+    const tags = document.querySelectorAll(".cmd-tag");
+    const resultsMsg = document.getElementById("cmd-k-results-msg");
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (!modal.open) {
+          modal.showModal();
+          input.focus();
+        } else {
+          modal.close();
+        }
+      }
+    });
+
+    function filterProjects(rawQuery) {
+      const query = rawQuery.toLowerCase().replace(/#/g, "").trim();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const content = card.textContent.toLowerCase();
+        const cardTags = (card.getAttribute("data-tags") || "").toLowerCase();
+        const match = !query || content.includes(query) || cardTags.includes(query);
+        card.style.display = match ? "flex" : "none";
+        if (match) visibleCount++;
+      });
+
+      if (!query) {
+        resultsMsg.style.display = "none";
+      } else {
+        resultsMsg.textContent = `Showing ${visibleCount} project(s) matching "${query}"`;
+        resultsMsg.style.display = "block";
+      }
+    }
+
+    input.addEventListener("input", (e) => filterProjects(e.target.value));
+    tags.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tag = btn.getAttribute("data-tag");
+        input.value = `#${tag}`;
+        filterProjects(tag);
+      });
+    });
+    modal.addEventListener("close", () => {
+      input.value = "";
+      filterProjects("");
+    });
+  });
+</script>
+{% endblock %}

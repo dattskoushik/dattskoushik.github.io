@@ -1,527 +1,122 @@
-{% extends "base.html" %} {% block content %}
-<!-- BEGIN: Hero Section -->
+{% extends "base.html" %}
+{% block content %}
 <section class="hero-section">
-  <div style="position: relative; z-index: 10">
-    <h1
-      style="
-        font-family: var(--font-serif);
-        font-size: 3.5rem;
-        font-weight: 700;
-        line-height: 1.1;
-        margin-bottom: 0.5rem;
-        letter-spacing: -0.025em;
-      "
-    >
-      Suchindra Koushik
-    </h1>
-    <h2
-      style="
-        font-family: var(--font-mono);
-        font-size: 1.25rem;
-        font-weight: 500;
-        color: var(--primary);
-        margin-bottom: 1.5rem;
-      "
-    >
-      Data Engineer
-    </h2>
-    <p
-      style="
-        font-size: 1.125rem;
-        color: var(--muted-foreground);
-        max-width: 48rem;
-        margin-bottom: 2rem;
-        line-height: 1.625;
-      "
-    >
-      Data Engineer building reliable, scalable data pipelines and analytics
-      systems with SQL, Python, and modern data platforms. Specializing in
-      idempotent pipelines, distributed consensus, and high-reliability
-      infrastructure.
-    </p>
-    <div
-      style="
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-        font-family: var(--font-mono);
-        font-size: 0.875rem;
-        color: #9ca3af;
-        margin-bottom: 2.5rem;
-      "
-    >
-      <span
-        style="
-          padding: 0.25rem 0.5rem;
-          background-color: rgba(0, 0, 0, 0.2);
-          border: 1px solid var(--border);
-          border-radius: 0.25rem;
-        "
-        >[ Python ]</span
-      >
-      <span
-        style="
-          padding: 0.25rem 0.5rem;
-          background-color: rgba(0, 0, 0, 0.2);
-          border: 1px solid var(--border);
-          border-radius: 0.25rem;
-        "
-        >[ SQL ]</span
-      >
-      <span
-        style="
-          padding: 0.25rem 0.5rem;
-          background-color: rgba(0, 0, 0, 0.2);
-          border: 1px solid var(--border);
-          border-radius: 0.25rem;
-        "
-        >[ Apache Spark ]</span
-      >
-      <span
-        style="
-          padding: 0.25rem 0.5rem;
-          background-color: rgba(0, 0, 0, 0.2);
-          border: 1px solid var(--border);
-          border-radius: 0.25rem;
-        "
-        >[ Kafka ]</span
-      >
-    </div>
-    <div style="display: flex; gap: 1rem; flex-wrap: wrap">
-      <a
-        href="/projects.html"
-        class="btn-solid"
-        style="
-          padding: 0.75rem 1.5rem;
-          border-radius: 0.25rem;
-          font-family: var(--font-mono);
-          text-decoration: none;
-          font-weight: bold;
-          transition: opacity 0.2s;
-        "
-        >View Projects</a
-      >
-      <a
-        href="/assets/resume/resume_.pdf"
-        target="_blank"
-        class="btn-outline"
-        style="
-          padding: 0.75rem 1.5rem;
-          border-radius: 0.25rem;
-          font-family: var(--font-mono);
-          text-decoration: none;
-          transition: background-color 0.2s;
-        "
-        >Download Resume</a
-      >
+  <div class="hero-header-row">
+    {% if has_profile_image %}
+    <img
+      src="{{ root }}/assets/images/profile.webp"
+      alt="{{ experience.full_name }}"
+      class="profile-avatar"
+    />
+    {% else %}
+    <div class="monogram-badge" aria-hidden="true">{{ experience.initials }}</div>
+    {% endif %}
+    <div>
+      <h1 style="font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 700; line-height: 1.1; margin: 0 0 0.35rem 0;">
+        {{ experience.name }}
+      </h1>
+      <p style="font-family: var(--font-mono); font-size: 1rem; color: var(--primary); margin: 0;">
+        {{ experience.headline }}
+      </p>
     </div>
   </div>
-</section>
-<!-- END: Hero Section -->
 
-<!-- BEGIN: Engineering Thinking -->
+  <p style="font-size: 1.075rem; color: var(--muted-foreground); max-width: 52rem; margin: 0 0 1.5rem 0;">
+    {{ experience.summary }}
+  </p>
+
+  <div class="tag-row" style="margin-bottom: 2rem">
+    {% for tag in experience.hero_tags %}
+    <span class="chip">[ {{ tag }} ]</span>
+    {% endfor %}
+  </div>
+
+  <div style="display: flex; gap: 1rem; flex-wrap: wrap">
+    <a href="{{ root }}/projects.html" class="btn-solid">View Systems &amp; Post-Mortems</a>
+    <a href="{{ root }}/resume.html" class="btn-outline">Experience &amp; Stack</a>
+    <a
+      href="{{ root }}/{{ experience.resume_pdf }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-outline"
+      >Resume PDF &darr;</a
+    >
+  </div>
+</section>
+
 <section id="engineering" class="section-spacing">
-  <h2
-    class="section-heading"
-    style="
-      margin-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
-    "
-  >
-    How I Think About Data Systems
-  </h2>
-
-  <div
-    style="
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      position: relative;
-    "
-  >
-    <div
-      style="
-        padding: 2rem;
-        border-bottom: 1px solid var(--border);
-        border-right: 1px solid var(--border);
-        box-sizing: border-box;
-      "
-      class="principle-cell"
-    >
-      <h3
-        style="
-          font-family: var(--font-serif);
-          font-size: 1.25rem;
-          font-weight: 700;
-          margin-bottom: 1rem;
-        "
-      >
-        Reliability & Idempotency
-      </h3>
-      <p
-        style="
-          color: var(--muted-foreground);
-          font-size: 0.875rem;
-          line-height: 1.625;
-          margin: 0;
-        "
-      >
-        Systems fail. I design pipelines where "retry until success" is safe
-        because operations are idempotent. Data integrity must survive network
-        drops and process crashes.
+  <h2 class="section-heading">How I Design Data Systems</h2>
+  <div class="grid-3-col">
+    {% for item in experience.principles %}
+    <article class="card">
+      <h3 style="font-size: 1.15rem; margin: 0 0 0.6rem 0">{{ item.title }}</h3>
+      <p style="color: var(--muted-foreground); font-size: 0.92rem; margin: 0;">
+        {{ item.description }}
       </p>
-    </div>
-
-    <div
-      style="
-        padding: 2rem;
-        border-bottom: 1px solid var(--border);
-        border-right: 1px solid var(--border);
-        box-sizing: border-box;
-      "
-      class="principle-cell"
-    >
-      <h3
-        style="
-          font-family: var(--font-serif);
-          font-size: 1.25rem;
-          font-weight: 700;
-          margin-bottom: 1rem;
-        "
-      >
-        Data Quality
-      </h3>
-      <p
-        style="
-          color: var(--muted-foreground);
-          font-size: 0.875rem;
-          line-height: 1.625;
-          margin: 0;
-        "
-      >
-        Bad data is worse than no data. I enforce strict schema validation, null
-        checks, and referential integrity before data reaches the gold tier or
-        analytical warehouse.
-      </p>
-    </div>
-
-    <div
-      style="
-        padding: 2rem;
-        border-bottom: 1px solid var(--border);
-        box-sizing: border-box;
-      "
-      class="principle-cell-last"
-    >
-      <h3
-        style="
-          font-family: var(--font-serif);
-          font-size: 1.25rem;
-          font-weight: 700;
-          margin-bottom: 1rem;
-        "
-      >
-        Simplicity & Maintainability
-      </h3>
-      <p
-        style="
-          color: var(--muted-foreground);
-          font-size: 0.875rem;
-          line-height: 1.625;
-          margin: 0;
-        "
-      >
-        I avoid unnecessary architectural complexity. Using the right tool often
-        means using the simpler tool. Code and schemas must remain readable and
-        understandable by the entire team.
-      </p>
-    </div>
-
-    <style>
-      @media (min-width: 768px) {
-        .principle-cell {
-          border-bottom: none !important;
-        }
-        .principle-cell-last {
-          border-bottom: none !important;
-        }
-      }
-    </style>
+    </article>
+    {% endfor %}
   </div>
 </section>
-<!-- END: Engineering Thinking -->
 
-<!-- BEGIN: Technical Skills -->
-<section id="skills" class="section-spacing" style="padding-top: 2rem">
-  <h2
-    class="section-heading"
-    style="
-      margin-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
-    "
-  >
-    Technical Skills
-  </h2>
-
-  <div
-    style="
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 2rem;
-    "
-  >
-    <!-- Programming -->
-    <div class="clean-card" style="border-radius: 0.5rem">
-      <h3 class="tech-heading" style="margin-bottom: 1rem">> Programming</h3>
-      <ul
-        style="
-          list-style: none;
-          padding: 0;
-          margin: 0;
-          color: var(--muted-foreground);
-          line-height: 1.8;
-        "
-      >
-        <li>Python</li>
-        <li>SQL</li>
-        <li>Java</li>
-        <li>Bash</li>
-      </ul>
-    </div>
-
-    <!-- Data Processing -->
-    <div class="clean-card" style="border-radius: 0.5rem">
-      <h3 class="tech-heading" style="margin-bottom: 1rem">
-        > Data Processing
-      </h3>
-      <ul
-        style="
-          list-style: none;
-          padding: 0;
-          margin: 0;
-          color: var(--muted-foreground);
-          line-height: 1.8;
-        "
-      >
-        <li>Apache Spark</li>
-        <li>Kafka</li>
-        <li>PostgreSQL</li>
-        <li>Elasticsearch</li>
-      </ul>
-    </div>
-
-    <!-- Data Engineering -->
-    <div class="clean-card" style="border-radius: 0.5rem">
-      <h3 class="tech-heading" style="margin-bottom: 1rem">Data Engineering</h3>
-      <ul
-        style="
-          list-style: none;
-          padding: 0;
-          margin: 0;
-          color: var(--muted-foreground);
-          line-height: 1.8;
-        "
-      >
-        <li>ETL / ELT</li>
-        <li>Data Pipelines</li>
-        <li>Batch Processing</li>
-        <li>Data Quality / Validation</li>
-      </ul>
-    </div>
-
-    <!-- Development & Infra -->
-    <div class="clean-card" style="border-radius: 0.5rem">
-      <h3 class="tech-heading" style="margin-bottom: 1rem">> Development</h3>
-      <ul
-        style="
-          list-style: none;
-          padding: 0;
-          margin: 0;
-          color: var(--muted-foreground);
-          line-height: 1.8;
-        "
-      >
-        <li>Docker & AWS</li>
-        <li>Terraform</li>
-        <li>CI/CD (GitHub Actions)</li>
-        <li>Git & GitHub</li>
-      </ul>
-    </div>
-  </div>
-</section>
-<!-- END: Technical Skills -->
-
-<!-- BEGIN: Featured Projects -->
 <section id="projects" class="section-spacing">
-  <h2 class="section-heading" style="margin-bottom: 2rem">Featured Projects</h2>
-
+  <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1.5rem;">
+    <h2 style="font-size: 1.75rem; font-weight: 700; margin: 0;">Selected Case Studies</h2>
+    <a href="{{ root }}/projects.html" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--primary); text-decoration: none;">All {{ total_projects }} projects &rarr;</a>
+  </div>
   <div class="grid-2-col">
-    <!-- Project 1 -->
-    <div
-      class="clean-card"
-      style="
-        border-radius: 0.5rem;
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-      "
-    >
-      <h3
-        style="
-          font-family: var(--font-serif);
-          font-size: 1.5rem;
-          font-weight: 700;
-          margin-bottom: 1rem;
-        "
-      >
-        Cloud-Native Streaming Data Platform
-      </h3>
-      <p
-        style="
-          color: var(--muted-foreground);
-          font-size: 0.875rem;
-          line-height: 1.625;
-          margin-bottom: 1rem;
-          flex-grow: 1;
-        "
-      >
-        Designed a cloud-native streaming platform processing over 10K
-        events/second using Apache Kafka and Flink with sub-second analytical
-        latency.
-      </p>
-      <a
-        href="/projects.html"
-        class="btn btn-outline"
-        style="margin-bottom: 2rem"
-        >View Case Study &rarr;</a
-      >
-      <div
-        style="
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.5rem;
-          font-family: var(--font-mono);
-          font-size: 0.75rem;
-          color: #6b7280;
-          margin-top: auto;
-        "
-      >
-        <span>[ Python ]</span>
-        <span>[ Kafka ]</span>
-        <span>[ Flink ]</span>
-        <span>[ Snowflake ]</span>
-        <span>[ Kubernetes ]</span>
+    {% for project in featured_projects %}
+    <article class="clean-card" style="display: flex; flex-direction: column; gap: 0.85rem;">
+      <div class="tag-row">
+        {% for tech in project.stack %}
+        <span class="chip">{{ tech }}</span>
+        {% endfor %}
       </div>
-    </div>
-
-    <!-- Project 2 -->
-    <div
-      class="clean-card"
-      style="
-        border-radius: 0.5rem;
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-      "
-    >
-      <h3
-        style="
-          font-family: var(--font-serif);
-          font-size: 1.5rem;
-          font-weight: 700;
-          margin-bottom: 1rem;
-        "
-      >
-        Healthcare Lakehouse Platform
-      </h3>
-      <p
-        style="
-          color: var(--muted-foreground);
-          font-size: 0.875rem;
-          line-height: 1.625;
-          margin-bottom: 1rem;
-          flex-grow: 1;
-        "
-      >
-        Built an end-to-end healthcare data platform ingesting JSON, HL7, and
-        EDI datasets into curated analytical models using PySpark, dbt, and
-        Snowflake.
+      <h3 style="font-size: 1.3rem; margin: 0;">{{ project.title }}</h3>
+      <p style="font-size: 0.9rem; color: var(--muted-foreground); margin: 0;">
+        <strong style="color: var(--foreground)">Problem:</strong> {{ project.problem }}
       </p>
-      <a
-        href="/projects.html"
-        class="btn btn-outline"
-        style="margin-bottom: 2rem"
-        >View Case Study &rarr;</a
-      >
-      <div
-        style="
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.5rem;
-          font-family: var(--font-mono);
-          font-size: 0.75rem;
-          color: #6b7280;
-          margin-top: auto;
-        "
-      >
-        <span>[ PySpark ]</span>
-        <span>[ Snowflake ]</span>
-        <span>[ dbt ]</span>
-        <span>[ Airflow ]</span>
+      <p style="font-size: 0.9rem; color: var(--muted-foreground); margin: 0;">
+        <strong style="color: var(--foreground)">Failure Mode Handled:</strong> {{ project.failure_mode_handled }}
+      </p>
+      <p style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--primary); margin: 0;">
+        Benchmark: {{ project.benchmark }}
+      </p>
+      <div style="margin-top: auto; padding-top: 0.5rem">
+        <a href="{{ root }}/projects.html#{{ project.slug }}" class="btn-outline">Read Architecture &rarr;</a>
       </div>
-    </div>
+    </article>
+    {% endfor %}
   </div>
 </section>
-<!-- END: Featured Projects -->
 
-<!-- BEGIN: Proof of Work -->
+<section id="skills" class="section-spacing">
+  <h2 class="section-heading">Core Stack</h2>
+  <div class="grid-3-col">
+    {% for group in experience.core_stack %}
+    <div class="clean-card">
+      <h3 class="tech-heading">&gt; {{ group.category }}</h3>
+      <p style="color: var(--muted-foreground); font-size: 0.9rem; margin: 0;">
+        {{ group['items'] | join(" · ") }}
+      </p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
 <section class="section-spacing">
-  <h2 class="section-heading" style="margin-bottom: 2rem">Code Snippets</h2>
-
+  <h2 class="section-heading">Code Patterns</h2>
   <div class="grid-2-col">
-    <!-- SQL Example -->
-    <div
-      class="clean-card"
-      style="border-radius: 0.5rem; background: var(--code-bg)"
-    >
-      <div
-        style="
-          display: flex;
-          justify-content: space-between;
-          margin-bottom: 1rem;
-        "
-      >
-        <h3 class="code-heading">> SQL: Rolling Averages (CTE)</h3>
-        <a
-          href="https://github.com/dattskoushik"
-          target="_blank"
-          style="
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--muted-foreground);
-            text-decoration: none;
-          "
-          >View on GitHub &rarr;</a
-        >
+    <div class="clean-card" style="background: var(--code-bg)">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <h3 class="code-heading">&gt; SQL: 7-Day Rolling Window (CTE)</h3>
+        <a href="{{ experience.github }}" target="_blank" rel="noopener noreferrer" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-foreground); text-decoration: none;">GitHub &rarr;</a>
       </div>
-      <pre
-        style="
-          margin: 0;
-          padding: 0;
-          font-size: 0.75rem;
-          color: var(--foreground);
-          overflow-x: auto;
-        "
-      ><code>WITH daily_sales AS (
+      <pre class="code-block" style="border: none; padding: 0;"><code>WITH daily_sales AS (
     SELECT
         date_trunc('day', created_at) AS sale_date,
-        SUM(amount) as total_amount
+        SUM(amount) AS total_amount
     FROM sales_fact
-    WHERE created_at >= current_date - interval '30 days'
+    WHERE created_at &gt;= current_date - interval '30 days'
     GROUP BY 1
 )
 SELECT
@@ -530,175 +125,56 @@ SELECT
     AVG(total_amount) OVER (
         ORDER BY sale_date
         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
-    ) as rolling_7d_avg
+    ) AS rolling_7d_avg
 FROM daily_sales;</code></pre>
     </div>
 
-    <!-- Python Example -->
-    <div
-      class="clean-card"
-      style="border-radius: 0.5rem; background: var(--code-bg)"
-    >
-      <div
-        style="
-          display: flex;
-          justify-content: space-between;
-          margin-bottom: 1rem;
-        "
-      >
-        <h3 class="code-heading">> Python: Idempotent Load</h3>
-        <a
-          href="https://github.com/dattskoushik"
-          target="_blank"
-          style="
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--muted-foreground);
-            text-decoration: none;
-          "
-          >View on GitHub &rarr;</a
-        >
+    <div class="clean-card" style="background: var(--code-bg)">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <h3 class="code-heading">&gt; Python: Idempotent PostgreSQL Upsert</h3>
+        <a href="{{ experience.github }}" target="_blank" rel="noopener noreferrer" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-foreground); text-decoration: none;">GitHub &rarr;</a>
       </div>
-      <pre
-        style="
-          margin: 0;
-          padding: 0;
-          font-size: 0.75rem;
-          color: var(--foreground);
-          overflow-x: auto;
-        "
-      ><code>def load_data_idempotent(df: pd.DataFrame,
-                         table_name: str,
-                         engine: Engine) -> None:
-    """Upserts data ensuring no duplicates on retry."""
-    try:
-        with engine.begin() as conn:
-            # Create temporary staging table
-            df.to_sql('temp_stage', conn, if_exists='replace', index=False)
-
-            # Perform upsert (PostgreSQL specific)
-            upsert_sql = f"""
-                INSERT INTO {table_name}
-                SELECT * FROM temp_stage
-                ON CONFLICT (id) DO UPDATE
-                SET updated_at = EXCLUDED.updated_at,
-                    value = EXCLUDED.value;
-            """
-            conn.execute(text(upsert_sql))
-    except Exception as e:
-        logger.error(f"Load failed: {e}")
-        raise</code></pre>
+      <pre class="code-block" style="border: none; padding: 0;"><code>def load_data_idempotent(
+    df: pd.DataFrame, table_name: str, engine: Engine
+) -&gt; None:
+    """Upserts rows atomically so retries never duplicate data."""
+    with engine.begin() as conn:
+        df.to_sql("temp_stage", conn, if_exists="replace", index=False)
+        upsert_sql = text(f"""
+            INSERT INTO {table_name}
+            SELECT * FROM temp_stage
+            ON CONFLICT (id) DO UPDATE
+            SET updated_at = EXCLUDED.updated_at,
+                value = EXCLUDED.value;
+        """)
+        conn.execute(upsert_sql)</code></pre>
     </div>
   </div>
 </section>
-<!-- END: Proof of Work -->
-<!-- BEGIN: Latest Thoughts -->
-<section class="section-spacing">
-  <h2 class="section-heading" style="margin-bottom: 2rem">Latest Thoughts</h2>
 
+<section class="section-spacing" style="margin-bottom: 0">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1.5rem;">
+    <h2 style="font-size: 1.75rem; font-weight: 700; margin: 0;">Recent Writing</h2>
+    <a href="{{ root }}/blog/index.html" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--primary); text-decoration: none;">All articles &rarr;</a>
+  </div>
   <div class="grid-2-col">
-    <!-- Article 1 -->
+    {% for article in recent_articles %}
     <a
-      href="blog/postgres-query-planning.html"
+      href="{{ root }}/blog/{{ article.slug }}.html"
       class="clean-card"
-      style="
-        display: block;
-        border-radius: 0.5rem;
-        text-decoration: none;
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-      "
+      style="text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem;"
     >
-      <h3
-        style="
-          font-family: var(--font-serif);
-          font-size: 1.5rem;
-          font-weight: 700;
-          margin-bottom: 0.5rem;
-          color: var(--foreground);
-          transition: color 0.2s;
-        "
-        onmouseover="this.style.color = 'var(--primary)'"
-        onmouseout="this.style.color = 'var(--foreground)'"
-      >
-        How Postgres Query Planning Actually Works
-      </h3>
-      <div
-        style="
-          font-family: var(--font-mono);
-          font-size: 0.75rem;
-          color: #6b7280;
-          margin-bottom: 1rem;
-        "
-      >
-        Oct 26, 2024
+      <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-foreground);">
+        {{ article.category }} · {{ article.date }} · {{ article.readTime }}
       </div>
-      <p
-        style="
-          color: var(--muted-foreground);
-          font-size: 0.875rem;
-          line-height: 1.625;
-          margin: 0;
-        "
-      >
-        Understanding the optimizer's cost models is critical for writing
-        high-performance queries. We dive deep into access methods and index
-        utilization.
+      <h3 style="font-size: 1.25rem; margin: 0; color: var(--foreground);">
+        {{ article.title }}
+      </h3>
+      <p style="font-size: 0.9rem; color: var(--muted-foreground); margin: 0;">
+        {{ article.excerpt }}
       </p>
     </a>
-
-    <!-- Article 2 -->
-    <a
-      href="blog/batch-data-pipelines.html"
-      class="clean-card"
-      style="
-        display: block;
-        border-radius: 0.5rem;
-        text-decoration: none;
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-      "
-    >
-      <h3
-        style="
-          font-family: var(--font-serif);
-          font-size: 1.5rem;
-          font-weight: 700;
-          margin-bottom: 0.5rem;
-          color: var(--foreground);
-          transition: color 0.2s;
-        "
-        onmouseover="this.style.color = 'var(--primary)'"
-        onmouseout="this.style.color = 'var(--foreground)'"
-      >
-        Designing Reliable Batch Data Pipelines
-      </h3>
-      <div
-        style="
-          font-family: var(--font-mono);
-          font-size: 0.75rem;
-          color: #6b7280;
-          margin-bottom: 1rem;
-        "
-      >
-        Sep 14, 2024
-      </div>
-      <p
-        style="
-          color: var(--muted-foreground);
-          font-size: 0.875rem;
-          line-height: 1.625;
-          margin: 0;
-        "
-      >
-        Why "retry until success" is not a strategy. Exploring patterns for
-        building robust, recoverable ETL workflows that don't wake you up at 3
-        AM.
-      </p>
-    </a>
+    {% endfor %}
   </div>
 </section>
-<!-- END: Latest Thoughts -->
 {% endblock %}
