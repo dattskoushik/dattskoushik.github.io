@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block head_extra %}
+<style>
+  .resume-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .role-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .stack-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  @media (min-width: 768px) {
+    .stack-row {
+      grid-template-columns: 1fr 2.5fr;
+      gap: 1rem;
+    }
+  }
+  .stack-row:last-child {
+    border-bottom: none;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<header class="resume-header">
+  <div style="max-width: 46rem;">
+    <h1 style="margin: 0 0 0.25rem 0;">{{ experience.full_name }}</h1>
+    <p style="font-family: var(--font-mono); color: var(--primary); margin: 0 0 0.65rem 0;">
+      {{ experience.headline }}
+    </p>
+    <p style="color: var(--muted-foreground); font-size: 0.95rem; margin: 0 0 0.75rem 0;">
+      {{ experience.summary }}
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted-foreground);">
+      <span>{{ experience.location }}</span>
+      <span>•</span>
+      <a href="mailto:{{ experience.email }}" style="color: inherit;">{{ experience.email }}</a>
+      <span>•</span>
+      <a href="{{ experience.linkedin }}" target="_blank" rel="noopener noreferrer" style="color: inherit;">LinkedIn</a>
+      <span>•</span>
+      <a href="{{ experience.github }}" target="_blank" rel="noopener noreferrer" style="color: inherit;">GitHub</a>
+    </div>
+  </div>
+  <a
+    href="{{ root }}/{{ experience.resume_pdf }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn-solid"
+    >Download PDF &darr;</a
+  >
+</header>
+
+<section class="section-spacing">
+  <h2 class="section-heading">Experience</h2>
+  <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+    {% for role in experience.roles %}
+    <article class="card">
+      <div class="role-header">
+        <h3 style="margin: 0; font-size: 1.25rem;">
+          {{ role.title }} <span style="color: var(--primary);">@ {{ role.company }}</span>
+          {% if role.location %}
+          <span style="font-weight: 400; font-size: 0.9rem; color: var(--muted-foreground);">· {{ role.location }}</span>
+          {% endif %}
+        </h3>
+        <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted-foreground);">
+          {{ role.period }}
+        </span>
+      </div>
+      <ul style="margin: 0; padding-left: 1.25rem; color: var(--muted-foreground); font-size: 0.93rem;">
+        {% for bullet in role.highlights %}
+        <li style="margin-bottom: 0.45rem;">{{ bullet }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section-spacing">
+  <h2 class="section-heading">Core Stack</h2>
+  <div class="card">
+    {% for group in experience.core_stack %}
+    <div class="stack-row">
+      <div style="font-weight: 600; color: var(--foreground); font-size: 0.9rem;">
+        {{ group.category }}
+      </div>
+      <div class="tag-row">
+        {% for item in group['items'] %}
+        <span class="chip">{{ item }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section-spacing" style="margin-bottom: 0;">
+  <h2 class="section-heading">Education</h2>
+  <div style="display: flex; flex-direction: column; gap: 1rem;">
+    {% for edu in experience.education %}
+    <div class="card">
+      <div class="role-header" style="margin-bottom: 0.25rem;">
+        <h3 style="margin: 0; font-size: 1.1rem;">{{ edu.degree }}</h3>
+        <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted-foreground);">
+          {{ edu.period }}
+        </span>
+      </div>
+      <div style="color: var(--primary); font-size: 0.92rem;">{{ edu.institution }}</div>
+      {% if edu.details %}
+      <div style="color: var(--muted-foreground); font-size: 0.85rem; margin-top: 0.2rem;">{{ edu.details }}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

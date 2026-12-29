@@ -1,0 +1,20 @@
+# Build output (generated into dist/ by scripts/build_static.py)
+dist/
+
+# Compiled HTML and generated search index (never commit to main)
+/index.html
+/about.html
+/projects.html
+/resume.html
+/personal.html
+/blog/index.html
+/blog/*.html
+/blog/search.json
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
