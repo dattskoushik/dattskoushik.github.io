@@ -104,11 +104,9 @@ def test_contract_first_etl_has_no_placeholders() -> None:
     assert "[INSERT" not in json.dumps(projects[0])
 
 
-# Uncomment once manual [INSERT VERIFIED METRIC] placeholders in data/experience.json
-# and legacy data/projects.json entries are replaced with verified values.
-# def test_no_unresolved_insert_placeholders() -> None:
-#     """Fail CI if data/projects.json or data/experience.json contains any unresolved [INSERT marker."""
-#     for rel in ("data/projects.json", "data/experience.json"):
-#         raw_text = (ROOT_DIR / rel).read_text(encoding="utf-8")
-#         assert "[INSERT" not in raw_text, f"Unresolved [INSERT placeholder found in {rel}"
+def test_no_unresolved_insert_placeholders() -> None:
+    """Fail CI if data/projects.json or data/experience.json contains any unresolved [INSERT marker."""
+    for rel in ("data/projects.json", "data/experience.json"):
+        raw_text = (ROOT_DIR / rel).read_text(encoding="utf-8")
+        assert "[INSERT" not in raw_text, f"Unresolved [INSERT placeholder found in {rel}"
 
