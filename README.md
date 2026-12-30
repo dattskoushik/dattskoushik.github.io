@@ -95,7 +95,7 @@ This site uses a **data-driven static site** approach:
      "thumbnail": "/assets/images/gallery/sunset-2024-thumb.jpg",
      "caption": "Golden hour",
      "date": "2024-03-20",
-     "tags": ["landscape"]
+     "tags": ["nature"]
    }
    ```
 

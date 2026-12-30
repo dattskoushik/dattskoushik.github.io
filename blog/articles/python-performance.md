@@ -143,6 +143,6 @@ Python's performance limitations are real, but manageable.
 2.  Use Sets and Maps (Dictionaries) effectively.
 3.  Profile before you optimize.
 4.  Use `__slots__` for memory density.
-5.  Leverage C/Rust extensions (like `orjson` or `pydantic-core`) for the heavy lifting.
+5.  Use C/Rust extensions (like `orjson` or `pydantic-core`) for the heavy lifting.
 
 Write clear, correct Python first. Optimize only the 5% of code that runs 95% of the time.

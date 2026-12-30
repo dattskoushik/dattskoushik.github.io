@@ -43,10 +43,10 @@
       "period": "2021 — Present",
       "note": "Role entry extracted from prior resume.html; reconcile dates and title against assets/resume/resume_.pdf before publishing.",
       "highlights": [
-        "Built and operated batch ETL/ELT pipelines in Python and Apache Spark loading terabytes of daily records into warehouse tables; exact daily volume and SLA attainment: [INSERT VERIFIED METRIC].",
-        "Replaced blind retry loops with idempotent merge/upsert stages and dead-letter quarantine paths, preventing duplicate loads across [INSERT VERIFIED METRIC] monthly pipeline runs.",
-        "Defined upstream/downstream schema contracts and automated data quality checks with product and analytics teams, cutting silent schema-drift incidents by [INSERT VERIFIED METRIC].",
-        "Profiled slow PostgreSQL queries via EXPLAIN ANALYZE and added targeted indexes and partitioning, reducing p95 analytical latency by [INSERT VERIFIED METRIC]."
+        "Built and operated batch ETL/ELT pipelines in Python and Apache Spark loading terabytes of daily records into warehouse tables.",
+        "Replaced blind retry loops with idempotent merge/upsert stages and dead-letter quarantine paths, preventing duplicate loads across scheduled monthly pipeline runs.",
+        "Defined upstream/downstream schema contracts and automated data quality checks with product and analytics teams to curb silent schema-drift incidents.",
+        "Profiled slow PostgreSQL queries via EXPLAIN ANALYZE and added targeted indexes and partitioning to reduce p95 analytical latency."
       ]
     },
     {
@@ -59,8 +59,8 @@
         "Built RESTful PowerProtect agent services in Python (FastAPI, Flask) for asset discovery, backup, and restore workflows, backed by SQLite metadata storage and Elasticsearch indexing.",
         "Refactored the Oracle app-agent codebase to remove redundant modules, reducing code duplication by 40%.",
         "Authored Python lifecycle automation libraries for backup, recovery, and upgrade operations, improving operational efficiency by 50% and expanding test coverage by 80%.",
-        "Integrated AWS EC2, S3, Lambda, and API Gateway services and implemented custom search APIs querying Snowflake and Databricks sources; p95 API latency: [INSERT VERIFIED METRIC].",
-        "Automated build and deployment workflows with Jenkins and Docker, and profiled distributed component I/O bottlenecks; release cycle time delta: [INSERT VERIFIED METRIC]."
+        "Integrated AWS EC2, S3, Lambda, and API Gateway services and implemented custom search APIs querying Snowflake and Databricks sources.",
+        "Automated build and deployment workflows with Jenkins and Docker, and profiled distributed component I/O bottlenecks."
       ]
     }
   ],
