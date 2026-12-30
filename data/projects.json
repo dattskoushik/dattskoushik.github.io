@@ -1,6 +1,25 @@
 {
   "projects": [
     {
+      "slug": "contract-first-etl",
+      "title": "Contract-First Local Lakehouse (Pydantic v2 + DuckDB + dbt)",
+      "category": "Lakehouse",
+      "featured": true,
+      "stack": ["Python 3.12", "Pydantic v2", "PyArrow", "DuckDB", "dbt-duckdb", "pytest"],
+      "tags": ["python", "pydantic", "pyarrow", "duckdb", "dbt", "data-quality", "lakehouse", "idempotency"],
+      "summary": "Problem: Raw NDJSON batches contained schema drift, duplicate event IDs, and late-arriving updates that corrupted downstream marts or aborted nightly loads. Architecture: Pydantic v2 quarantine router -> Hive-partitioned Parquet -> DuckDB/dbt incremental merge -> pre-merge circuit breaker. Failure Mode Handled: Malformed rows route to date-partitioned JSONL quarantine; >5% rejection trips a pre-merge circuit breaker before mart promotion. Benchmark: Processed 500,000 rows in 39.217s (12,749 rows/s) at 5.91 MB peak Python heap (354.43 MB peak RSS) across 3x idempotency rerun tests; DuckDB Hive predicate pushdown cut query latency from 436.76 ms to 3.34 ms (130.59x faster).",
+      "problem": "Raw NDJSON batches contained 2.0% malformed schema rows, 1.5% duplicate event_id records, and late-arriving updates targeting earlier event_date partitions that aborted or silently corrupted nightly loads.",
+      "architecture": "Deterministic raw NDJSON generator (seed 42, 500,000 rows across 5 partitions) -> streaming Pydantic v2 strict validator -> atomic PyArrow Parquet staging + JSONL quarantine -> DuckDB/dbt Hive-pruned staging view -> pre-merge circuit breaker -> idempotent delete+insert incremental merge on event_id.",
+      "failure_mode_handled": "Invalid JSON, type coercion attempts, extra columns, future dates, and inverted timestamps route to event_date=YYYY-MM-DD/bad_records.jsonl with exact Pydantic error reasons; batches exceeding 5% quarantine or null rate fail assert_null_rate_circuit_breaker.sql with a non-zero exit code before fct_events promotion.",
+      "benchmark": "500,000 raw rows ingested + transformed in 39.217s (12,749 rows/s; ingest 38.872s, initial DuckDB load 0.345s, 1-partition incremental merge 0.173s) at 5.91 MB peak Python heap and 354.43 MB peak RSS; 10,000 malformed rows quarantined (2.00%), 480,500 distinct rows in fct_events. EXPLAIN ANALYZE scan delta: 436.76 ms NDJSON (156.2 MB read) -> 3.34 ms Parquet (663.0 kB read, 1/5 files scanned, 130.59x faster), 6.89x disk reduction (122.65 MB -> 17.79 MB). Verified by 4 pytest checks and 15 dbt tests.",
+      "repo_url": "https://github.com/dattskoushik/contract-first-etl",
+      "diagram_ascii": "Raw NDJSON -> Pydantic Contract Router -> (Parquet Staging | Quarantine JSONL) -> DuckDB/dbt Incremental Merge -> Circuit Breaker\n\n[Raw NDJSON: 5 partitions x 100k rows]\n                  |\n                  v\n   [Pydantic v2 strict=True, extra=forbid]\n        /                           \\\n       v                             v\n[Parquet Staging (atomic)]   [Quarantine JSONL + manifest.json]\n       |\n       v\n[stg_events.sql: Hive pruning + event_id dedup]\n       |\n       v\n[assert_null_rate_circuit_breaker.sql: fail if >5%]\n       |\n       v\n[fct_events.sql: delete+insert on event_id]",
+      "root_cause": "Unvalidated JSON ingestion allowed string-encoded numbers, missing keys, extra schema-drift fields, and duplicate event IDs into analytical scans, inflating raw counts from 98,000 to 99,000 rows on 2026-01-03.",
+      "code_snippet": "class EventRecord(BaseModel):\n    model_config = ConfigDict(strict=True, extra=\"forbid\")\n    event_id: str = Field(min_length=1, max_length=64)\n    amount_cents: int = Field(gt=0)\n    currency: Literal[\"USD\", \"EUR\", \"INR\"]",
+      "recovery_snippet": "pytest -v  # 4 passed (3x SHA-256 idempotency, late update merge, >5% circuit breaker, strict contract)\ndbt test   # PASS=15 WARN=0 ERROR=0\nEXPLAIN ANALYZE: 436.76 ms (500,000 rows scanned) -> 3.34 ms (1/5 Parquet files scanned)",
+      "recovery_note": "Atomic temp-file renames prevent partial Parquet files; late updates merge in place on event_id without duplicating rows; >5% malformed batches exit non-zero before fct_events promotion."
+    },
+    {
       "slug": "cdc-silent-corruption",
       "title": "CDC Tombstone Quarantine & Delta Silver Recovery",
       "category": "Post-Mortem",
