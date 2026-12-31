@@ -33,6 +33,7 @@ TEMPLATES_DIR = ROOT_DIR / "templates"
 DIST_DIR = ROOT_DIR / "dist"
 
 STATIC_FILES = [
+    Path("assets/css/site.css"),
     Path("assets/vendor/oat.min.css"),
     Path("assets/vendor/oat.min.js"),
     Path("assets/js/theme.js"),
@@ -189,7 +190,53 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
             if isinstance(tag, str) and tag.strip()
         }
     )
-    featured_projects = [p for p in projects if p.get("featured")] or projects[:2]
+
+    tab_label_overrides = {
+        "contract-first-etl": "Local Lakehouse",
+        "streaming-data-platform": "Streaming Platform",
+        "healthcare-lakehouse": "Healthcare Ingestion",
+    }
+    callout_label_overrides = {
+        "contract-first-etl": "LOCAL SANDBOX NOTES",
+        "streaming-data-platform": "ARCHITECTURE FOCUS",
+        "healthcare-lakehouse": "SCHEMA BOUNDARIES",
+    }
+    pipeline_flow_overrides = {
+        "contract-first-etl": "NDJSON → Pydantic v2 Gate → Parquet / Quarantine → DuckDB + dbt MERGE",
+        "cdc-silent-corruption": "Debezium CDC → Kafka → Spark Schema Gate → Delta Silver / DLQ",
+        "spark-oom-skew": "Fact (10B+) + Dim → Salt Key (0..9) → Hinted SortMergeJoin → Agg",
+        "airflow-n-plus-1-rate-limit": "Airflow (5-slot Pool) → Bulk Export + Tenacity Backoff → Staging",
+        "streaming-data-platform": "Producers → Kafka → Flink (K8s Checkpoints) → Snowflake Sink",
+        "healthcare-lakehouse": "JSON / HL7 / EDI → Airflow + PySpark → Snowflake → dbt Marts",
+    }
+    enriched_projects: list[dict[str, Any]] = []
+    for project in projects:
+        slug = project.get("slug", "")
+        category = str(project.get("category", "")).strip()
+        kind = "postmortem" if "post-mortem" in category.lower() else "system"
+        first_line = str(project.get("diagram_ascii", "")).splitlines()[0].strip() if project.get("diagram_ascii") else ""
+        pipeline_flow = (
+            project.get("pipeline_flow")
+            or pipeline_flow_overrides.get(slug)
+            or (first_line.replace("->", "→") if first_line else " → ".join(project.get("stack", [])[:4]))
+        )
+        enriched_projects.append(
+            {
+                **project,
+                "kind": kind,
+                "pipeline_flow": pipeline_flow,
+                "tab_label": project.get("tab_label") or tab_label_overrides.get(slug, project.get("title", slug)[:20]),
+                "callout_label": project.get("callout_label") or callout_label_overrides.get(slug, "ARCHITECTURE NOTES"),
+            }
+        )
+
+    featured_projects = [p for p in enriched_projects if p.get("featured")] or enriched_projects[:2]
+    system_projects = [p for p in enriched_projects if p["kind"] == "system"]
+    flagship_projects = system_projects[:2] if len(system_projects) >= 2 else enriched_projects[:2]
+    flagship_slugs = {p["slug"] for p in flagship_projects}
+    secondary_projects = [p for p in enriched_projects if p["slug"] not in flagship_slugs]
+    systems_count = len(system_projects)
+    postmortem_count = sum(1 for p in enriched_projects if p["kind"] == "postmortem")
 
     common_ctx = {
         "site": experience,
@@ -210,20 +257,24 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
             raise FileNotFoundError(f"Markdown file missing for article '{slug}': {md_file}")
 
         parsed = parse_markdown_metadata(md_file.read_text(encoding="utf-8"))
-        final_article = {
-            "slug": slug,
-            "title": article.get("title") or parsed["title"],
-            "date": article.get("date") or parsed["date"],
-            "category": article.get("category") or parsed["category"],
-            "excerpt": article.get("excerpt") or parsed["summary"],
-            "readTime": article.get("readTime", "5 min"),
-            "tags": article.get("tags", []),
-            "url": f"{slug}.html",
-        }
-
         html_body = markdown.markdown(
             parsed["body"], extensions=["fenced_code", "tables", "nl2br"]
         )
+        final_article = {
+            "slug": slug,
+            "title": article.get("title") or parsed["title"],
+            "short_label": article.get("short_label") or (article.get("title") or parsed["title"]).split()[0],
+            "topic_label": article.get("topic_label") or (article.get("category") or parsed["category"]),
+            "date": article.get("date") or parsed["date"],
+            "category": article.get("category") or parsed["category"],
+            "excerpt": article.get("excerpt") or parsed["summary"],
+            "pull_quote": article.get("pull_quote", ""),
+            "readTime": article.get("readTime", "5 min"),
+            "tags": article.get("tags", []),
+            "url": f"{slug}.html",
+            "body_html": html_body,
+        }
+
         article_html = article_template.render(
             **common_ctx,
             root="..",
@@ -231,6 +282,8 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
             title=final_article["title"],
             description=final_article["excerpt"],
             category=final_article["category"],
+            topic_label=final_article["topic_label"],
+            pull_quote=final_article["pull_quote"],
             date=final_article["date"],
             read_time=final_article["readTime"],
             content=html_body,
@@ -281,7 +334,7 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
         title=experience["role_label"],
         description=experience["summary"],
         featured_projects=featured_projects,
-        total_projects=len(projects),
+        total_projects=len(enriched_projects),
         recent_articles=processed_articles[:2],
     )
     (dist_dir / "index.html").write_text(index_html, encoding="utf-8")
@@ -301,9 +354,14 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
         **common_ctx,
         root=".",
         active_page="projects",
-        title="Projects & Post-Mortems",
+        title="Projects & Systems",
         description="Data pipelines, failure modes, benchmarks, and architectural diagrams.",
-        projects=projects,
+        projects=enriched_projects,
+        flagship_projects=flagship_projects,
+        secondary_projects=secondary_projects,
+        total_projects=len(enriched_projects),
+        systems_count=systems_count,
+        postmortem_count=postmortem_count,
         all_tags=all_tags,
     )
     (dist_dir / "projects.html").write_text(projects_html, encoding="utf-8")
@@ -333,7 +391,7 @@ def build_site(dist_dir: Path = DIST_DIR) -> dict[str, Any]:
 
     # --- Static Assets ---
     _copy_static_assets(dist_dir)
-    print("  ✓ copied static assets (oat.min.css, oat.min.js, theme.js, resume_.pdf, .nojekyll)")
+    print("  ✓ copied static assets (site.css, oat.min.css, oat.min.js, theme.js, resume_.pdf, .nojekyll)")
 
     print("=" * 60)
     print("✓ Build complete!")

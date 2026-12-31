@@ -1,107 +1,146 @@
-{% extends "base.html" %} {% block content %}
-<div style="padding-top: var(--space-xl); max-width: 800px; margin: 0 auto">
-  <h1>Writing</h1>
-  <p class="text-muted" style="margin-bottom: var(--space-xl)">
-    Thoughts on backend architecture, data reliability, and engineering
-    practices.
-  </p>
+{% extends "base.html" %}
+{% block content %}
+<div class="page-container page-container--compact">
+  <!-- Page Header -->
+  <section class="writing-header">
+    <span class="pill-badge">
+      <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+      </svg>
+      <span>First-Principles Technical Notes</span>
+    </span>
 
-  <!-- Search Bar -->
-  <div style="margin-bottom: var(--space-lg)">
-    <label data-field>
-      <input
-        type="text"
-        id="search-input"
-        placeholder="Search articles..."
-        style="width: 100%"
-      />
-    </label>
-  </div>
+    <h1 class="type-display">Writing &amp; Research Notes</h1>
+    <p class="type-body-lg">
+      Long-form notes written from first principles on Python performance, database internals, and reliable batch data pipelines.
+    </p>
 
-  <div
-    id="articles-list"
-    style="display: flex; flex-direction: column; gap: var(--space-md)"
-  >
-    {% for article in articles %}
-    <article class="card">
-      <header>
-        <div class="text-muted" style="font-size: 0.875rem">
-          {{ article.category }} • <time>{{ article.date }}</time> • {{
-          article.readTime }}
+    <!-- Mobile Horizontal Topic Switcher -->
+    <div role="tablist" aria-label="Select technical note" class="segmented-tabs segmented-tabs--stretch writing-mobile-tabs">
+      {% for article in articles %}
+      <button
+        type="button"
+        role="tab"
+        aria-selected="{{ 'true' if loop.first else 'false' }}"
+        aria-controls="note-{{ article.slug }}"
+        data-slug="{{ article.slug }}"
+        class="segmented-tab note-tab-mobile"
+      >
+        {{ article.short_label }}
+      </button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Desktop Clubbed Index + Interactive Article Reader -->
+  <section class="writing-split">
+    <aside class="note-list" role="tablist" aria-label="Select technical note">
+      {% for article in articles %}
+      <button
+        type="button"
+        role="tab"
+        aria-selected="{{ 'true' if loop.first else 'false' }}"
+        aria-controls="note-{{ article.slug }}"
+        data-slug="{{ article.slug }}"
+        class="note-tab note-tab-desktop"
+      >
+        <span class="type-mono-sm text-secondary tabular-nums">{{ article.category }} · {{ article.date }} · {{ article.readTime }}</span>
+        <span class="type-title-lg">{{ article.title }}</span>
+        <span class="type-body-sm text-muted">{{ article.excerpt }}</span>
+      </button>
+      {% endfor %}
+    </aside>
+
+    <div class="note-reader">
+      {% for article in articles %}
+      <article
+        id="note-{{ article.slug }}"
+        role="tabpanel"
+        class="note-panel"
+        {% if not loop.first %}hidden{% endif %}
+      >
+        <div class="note-panel__meta">
+          <span class="type-mono-sm text-secondary tabular-nums">{{ article.category }} · {{ article.date }} · {{ article.readTime }} read</span>
+          <span class="type-mono-sm text-primary">{{ article.topic_label }}</span>
         </div>
-        <h3>
-          <a
-            href="{{ article.slug }}.html"
-            style="text-decoration: none; color: inherit"
-            >{{ article.title }}</a
-          >
-        </h3>
-      </header>
-      <p>{{ article.excerpt }}</p>
-      <footer>
-        <a href="{{ article.slug }}.html" class="button small outline"
-          >Read article</a
-        >
-      </footer>
-    </article>
-    {% endfor %}
-  </div>
+
+        <h2 class="type-headline-lg">{{ article.title }}</h2>
+        <p class="type-body-lg text-muted">{{ article.excerpt }}</p>
+
+        {% if article.pull_quote %}
+        <blockquote class="quote-box quote-box--lg">&ldquo;{{ article.pull_quote }}&rdquo;</blockquote>
+        {% endif %}
+
+        <div class="prose">
+          {{ article.body_html | safe }}
+        </div>
+
+        <div class="note-panel__footer">
+          <a href="{{ article.slug }}.html" class="section-link">Open standalone article &rarr;</a>
+          <span class="type-mono-sm text-muted">{{ article.tags | join(" · ") }}</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
 </div>
-{% endblock %} {% block footer_scripts %}
+{% endblock %}
+
+{% block footer_scripts %}
 <script>
-  // Simple client-side search
-  let articles = [];
+  (function () {
+    const desktopTabs = Array.from(document.querySelectorAll(".note-tab-desktop"));
+    const mobileTabs = Array.from(document.querySelectorAll(".note-tab-mobile"));
+    const allTabs = desktopTabs.concat(mobileTabs);
+    const panels = Array.from(document.querySelectorAll(".note-panel"));
+    if (!panels.length) return;
 
-  fetch("search.json")
-    .then((response) => response.json())
-    .then((data) => {
-      articles = data;
-      articles.forEach((a) => {
-        a.searchStr = (
-          a.title +
-          " " +
-          a.tags.join(" ") +
-          " " +
-          a.summary
-        ).toLowerCase();
+    const hashAliases = {
+      "note-python": "python-performance",
+      "m-note-python": "python-performance",
+      "note-postgres": "postgres-query-planning",
+      "m-note-postgres": "postgres-query-planning",
+      "note-batch": "batch-data-pipelines",
+      "note-ddia": "batch-data-pipelines",
+      "m-note-ddia": "batch-data-pipelines",
+    };
+
+    function activateSlug(slug) {
+      const targetId = `note-${slug}`;
+      if (!document.getElementById(targetId)) return;
+
+      allTabs.forEach((tab) => {
+        tab.setAttribute("aria-selected", String(tab.getAttribute("data-slug") === slug));
       });
-    })
-    .catch((err) => console.error("Could not load search index", err));
-
-  const searchInput = document.getElementById("search-input");
-  const list = document.getElementById("articles-list");
-
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      const term = e.target.value.toLowerCase();
-      const filtered = term
-        ? articles.filter((a) => a.searchStr.includes(term))
-        : articles;
-      render(filtered);
-    });
-  }
-
-  function render(items) {
-    if (items.length === 0) {
-      list.innerHTML = '<p class="text-muted">No articles found.</p>';
-      return;
+      panels.forEach((panel) => {
+        if (panel.id === targetId) {
+          panel.removeAttribute("hidden");
+        } else {
+          panel.setAttribute("hidden", "");
+        }
+      });
     }
-    list.innerHTML = items
-      .map(
-        (item) => `
-                <article class="card">
-                    <header>
-                        <div class="text-muted" style="font-size: 0.875rem;">${item.category} • <time>${item.date}</time> • ${item.readTime}</div>
-                        <h3><a href="${item.url}" style="text-decoration: none; color: inherit;">${item.title}</a></h3>
-                    </header>
-                    <p>${item.summary}</p>
-                    <footer>
-                        <a href="${item.url}" class="button small outline">Read article</a>
-                    </footer>
-                </article>
-            `,
-      )
-      .join("");
-  }
+
+    allTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const slug = tab.getAttribute("data-slug");
+        activateSlug(slug);
+        if (history.replaceState) {
+          history.replaceState(null, "", `#${slug}`);
+        }
+      });
+    });
+
+    function syncFromHash() {
+      const raw = window.location.hash.replace(/^#/, "");
+      if (!raw) return;
+      const resolved = hashAliases[raw] || raw.replace(/^note-/, "");
+      activateSlug(resolved);
+    }
+
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+  })();
 </script>
 {% endblock %}

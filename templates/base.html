@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -8,521 +8,186 @@
     />
     <title>{{ title }} | {{ site.name if site else "Suchindra Koushik" }}</title>
     <meta name="description" content="{{ description }}" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300355F'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='600' fill='%23FFFFFF'%3ESK%3C/text%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=Commissioner:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Oat UI -->
-    <link rel="stylesheet" href="{{ root }}/assets/vendor/oat.min.css" />
-    <script src="{{ root }}/assets/vendor/oat.min.js" defer></script>
-    <script src="{{ root }}/assets/js/theme.js"></script>
-
-    <style>
-      :root {
-        --font-serif: "Inter", sans-serif;
-        --font-sans: "Inter", sans-serif;
-        --font-mono: "Fira Code", monospace;
-        --space-xl: 4rem;
-        --space-lg: 2.5rem;
-        --space-md: 1.5rem;
-        --space-sm: 1rem;
-      }
-
-      /* Dark Theme (Default) */
-      [data-theme="dark"] {
-        --background: #0b1120;
-        --foreground: #f8fafc;
-        --card: #111827;
-        --card-foreground: #f8fafc;
-        --muted: #111827;
-        --muted-foreground: #94a3b8;
-        --border: #1e293b;
-        --primary: #60a5fa;
-        --primary-foreground: #0b1120;
-        --secondary: #111827;
-        --secondary-foreground: #f8fafc;
-        --accent: #60a5fa;
-        --accent-foreground: #0b1120;
-        --ring: #60a5fa;
-        --input: #111827;
-        --header-bg: rgba(11, 17, 32, 0.85);
-        --code-bg: #0f172a;
-      }
-
-      /* Light Theme */
-      [data-theme="light"] {
-        --background: #f8fafc;
-        --foreground: #0f172a;
-        --card: #ffffff;
-        --card-foreground: #0f172a;
-        --muted: #f1f5f9;
-        --muted-foreground: #475569;
-        --border: #e2e8f0;
-        --primary: #2563eb;
-        --primary-foreground: #ffffff;
-        --secondary: #f1f5f9;
-        --secondary-foreground: #0f172a;
-        --accent: #2563eb;
-        --accent-foreground: #ffffff;
-        --ring: #2563eb;
-        --input: #ffffff;
-        --header-bg: rgba(248, 250, 252, 0.85);
-        --code-bg: #f1f5f9;
-      }
-
-      body {
-        background-color: var(--background);
-        color: var(--foreground);
-        font-family: var(--font-sans);
-        line-height: 1.7;
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-        margin: 0;
-      }
-
-      header.site-header {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        background-color: var(--header-bg);
-        backdrop-filter: blur(8px);
-        border-bottom: 1px solid var(--border);
-        padding: 1rem 0;
-      }
-
-      header .container {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        max-width: 1152px;
-        margin: 0 auto;
-        padding: 0 1.5rem;
-      }
-
-      .logo {
-        font-weight: 700;
-        text-decoration: none;
-        color: var(--foreground);
-        font-family: var(--font-mono);
-        font-size: 1.05rem;
-        display: flex;
-        align-items: center;
-        gap: 0.625rem;
-      }
-
-      .logo-mark {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 2rem;
-        height: 2rem;
-        border-radius: 6px;
-        border: 1px solid var(--primary);
-        color: var(--primary);
-        font-size: 0.8rem;
-        font-weight: 700;
-      }
-
-      nav.nav-links {
-        display: flex;
-        gap: 1.25rem;
-        flex-wrap: wrap;
-        align-items: center;
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-      }
-
-      nav.nav-links a {
-        text-decoration: none;
-        color: var(--foreground);
-        transition: color 0.2s;
-        padding: 0.25rem 0.5rem;
-        border-radius: 0.25rem;
-      }
-
-      nav.nav-links a:hover {
-        color: var(--primary);
-      }
-
-      nav.nav-links a.active {
-        background-color: rgba(96, 165, 250, 0.16);
-        color: var(--primary);
-      }
-
-      .theme-divider {
-        display: flex;
-        align-items: center;
-        margin-left: 0.5rem;
-        padding-left: 0.75rem;
-        border-left: 1px solid var(--border);
-      }
-
-      #theme-toggle {
-        background: none;
-        border: none;
-        cursor: pointer;
-        font-size: 1.1rem;
-        padding: 0.25rem;
-        color: var(--foreground);
-      }
-
-      .mobile-menu-btn {
-        display: none;
-        background: none;
-        border: none;
-        font-size: 1.5rem;
-        color: var(--foreground);
-        cursor: pointer;
-        padding: 0;
-      }
-
-      @media (max-width: 768px) {
-        .mobile-menu-btn {
-          display: block;
-        }
-        nav.nav-links {
-          display: none;
-          position: absolute;
-          top: 100%;
-          left: 0;
-          right: 0;
-          flex-direction: column;
-          align-items: flex-start;
-          background: var(--background);
-          border-bottom: 1px solid var(--border);
-          padding: var(--space-md);
-          gap: var(--space-sm);
-        }
-        nav.nav-links.active {
-          display: flex;
-        }
-        .theme-divider {
-          margin-left: 0;
-          padding-left: 0;
-          border-left: none;
-        }
-      }
-
-      main.container {
-        flex-grow: 1;
-        width: 100%;
-        max-width: 1152px;
-        margin: 0 auto;
-        padding: 3rem 1.5rem;
-        box-sizing: border-box;
-      }
-
-      h1, h2, h3, h4, h5, h6 {
-        font-family: var(--font-sans);
-        color: var(--foreground);
-        font-weight: 600;
-        letter-spacing: -0.025em;
-      }
-
-      code, pre, .button, button {
-        font-family: var(--font-mono);
-      }
-
-      .hero-section {
-        margin-bottom: var(--space-xl);
-        padding: var(--space-lg) 0;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .hero-header-row {
-        display: flex;
-        align-items: center;
-        gap: 1.5rem;
-        margin-bottom: 1.25rem;
-        flex-wrap: wrap;
-      }
-
-      .profile-avatar {
-        width: 72px;
-        height: 72px;
-        border-radius: 10px;
-        object-fit: cover;
-        border: 1px solid var(--border);
-      }
-
-      .monogram-badge {
-        width: 64px;
-        height: 64px;
-        border-radius: 10px;
-        border: 1px solid var(--primary);
-        background: var(--card);
-        color: var(--primary);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-mono);
-        font-size: 1.5rem;
-        font-weight: 700;
-        flex-shrink: 0;
-      }
-
-      .grid-2-col {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: var(--space-md);
-      }
-      @media (min-width: 768px) {
-        .grid-2-col {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-
-      .grid-3-col {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-      }
-      @media (min-width: 768px) {
-        .grid-3-col {
-          grid-template-columns: repeat(3, 1fr);
-        }
-      }
-
-      .text-muted {
-        color: var(--muted-foreground);
-      }
-
-      .section-spacing {
-        margin-bottom: var(--space-xl);
-      }
-
-      .section-heading {
-        font-size: 1.75rem;
-        font-weight: 700;
-        margin-bottom: 1.5rem;
-        border-bottom: 1px solid var(--border);
-        padding-bottom: 0.75rem;
-      }
-
-      .tech-heading {
-        font-family: var(--font-mono);
-        font-size: 1rem;
-        color: var(--primary);
-        margin: 0 0 0.75rem 0;
-      }
-
-      .code-heading {
-        font-family: var(--font-mono);
-        font-size: 0.875rem;
-        color: var(--primary);
-        margin: 0;
-      }
-
-      .clean-card, .card {
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        background: var(--card);
-        color: var(--card-foreground);
-        padding: var(--space-md);
-        transition: border-color 0.2s ease, transform 0.2s ease;
-      }
-
-      .clean-card:hover {
-        border-color: var(--primary);
-        transform: translateY(-2px);
-      }
-
-      .tag-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-      }
-
-      .chip {
-        display: inline-block;
-        padding: 0.2rem 0.55rem;
-        background: var(--code-bg);
-        border: 1px solid var(--border);
-        border-radius: 4px;
-        color: var(--primary);
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-      }
-
-      .btn-solid {
-        background-color: var(--primary);
-        color: var(--primary-foreground);
-        border: 1px solid var(--primary);
-        padding: 0.65rem 1.25rem;
-        border-radius: 6px;
-        font-family: var(--font-mono);
-        font-size: 0.875rem;
-        font-weight: 600;
-        text-decoration: none;
-        display: inline-block;
-        transition: opacity 0.2s ease;
-      }
-      .btn-solid:hover {
-        opacity: 0.9;
-      }
-
-      .btn-outline {
-        background-color: transparent;
-        border: 1px solid var(--primary);
-        color: var(--primary);
-        padding: 0.65rem 1.25rem;
-        border-radius: 6px;
-        font-family: var(--font-mono);
-        font-size: 0.875rem;
-        text-decoration: none;
-        display: inline-block;
-        transition: background-color 0.2s ease;
-      }
-      .btn-outline:hover {
-        background-color: rgba(96, 165, 250, 0.12);
-      }
-
-      pre.code-block {
-        background: var(--code-bg);
-        border: 1px solid var(--border);
-        padding: 1rem;
-        border-radius: 6px;
-        font-size: 0.78rem;
-        line-height: 1.5;
-        color: var(--primary);
-        overflow-x: auto;
-        margin: 0.75rem 0 0 0;
-      }
-
-      .site-footer {
-        margin-top: auto;
-        padding: 2rem 0;
-        border-top: 1px solid var(--border);
-        background-color: var(--background);
-        color: var(--muted-foreground);
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        width: 100%;
-      }
-
-      .site-footer .container {
-        max-width: 1152px;
-        margin: 0 auto;
-        padding: 0 1.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.6rem;
-      }
-
-      .footer-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
-        align-items: center;
-      }
-
-      .footer-links a {
-        color: var(--primary);
-        text-decoration: none;
-      }
-
-      .footer-links a.subtle-link {
-        color: var(--muted-foreground);
-        font-size: 0.72rem;
-      }
-
-      .footer-links a:hover {
-        text-decoration: underline;
-      }
-
-      .footer-success {
-        color: var(--primary);
-      }
-
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: var(--background);
-      }
-      ::-webkit-scrollbar-thumb {
-        background: var(--border);
-        border-radius: 4px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: var(--primary);
-      }
-    </style>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="{{ root }}/assets/css/site.css" />
+    <script src="{{ root }}/assets/js/theme.js" defer></script>
     {% block head_extra %}{% endblock %}
   </head>
-  <body data-theme="dark">
+  <body>
     <header class="site-header">
-      <div class="container">
-        <a href="{{ root }}/index.html" class="logo">
-          <span class="logo-mark">{{ site.initials if site else "SK" }}</span>
-          <span>{{ site.name if site else "Suchindra Koushik" }}</span>
+      <div class="site-header__inner">
+        <a href="{{ root }}/index.html" class="site-brand">
+          <span class="site-brand__mark">{{ site.initials if site else "SK" }}</span>
+          <span class="site-brand__name">{{ site.name if site else "Suchindra Koushik" }}</span>
         </a>
-        <button
-          class="mobile-menu-btn"
-          aria-label="Toggle menu"
-          aria-expanded="false"
-        >
-          ☰
-        </button>
-        <nav class="nav-links" aria-label="Primary">
+
+        <nav class="primary-nav" aria-label="Primary navigation">
           <a
             href="{{ root }}/index.html"
-            class="{% if active_page == 'home' %}active{% endif %}"
+            class="{% if active_page == 'home' %}is-active{% endif %}"
             >Home</a
           >
           <a
             href="{{ root }}/projects.html"
-            class="{% if active_page == 'projects' %}active{% endif %}"
+            class="{% if active_page == 'projects' %}is-active{% endif %}"
             >Projects</a
           >
           <a
             href="{{ root }}/resume.html"
-            class="{% if active_page == 'resume' %}active{% endif %}"
+            class="{% if active_page == 'resume' %}is-active{% endif %}"
             >Experience</a
           >
           <a
             href="{{ root }}/blog/index.html"
-            class="{% if active_page == 'blog' %}active{% endif %}"
+            class="{% if active_page == 'blog' %}is-active{% endif %}"
             >Writing</a
           >
-          <a
-            href="{{ root }}/about.html"
-            class="{% if active_page == 'about' %}active{% endif %}"
-            >About</a
-          >
-          <a href="{{ root }}/index.html#contact">Contact</a>
-          <div class="theme-divider">
-            <button id="theme-toggle" aria-label="Toggle theme">☀️</button>
-          </div>
         </nav>
+
+        <div class="header-actions">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="icon-btn"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+            title="Switch to dark mode"
+          >
+            <span class="theme-toggle__icon--moon" aria-hidden="true">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+              </svg>
+            </span>
+            <span class="theme-toggle__icon--sun" aria-hidden="true">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+              </svg>
+            </span>
+          </button>
+
+          <a
+            href="{{ root }}/{{ site.resume_pdf if site else 'assets/resume/resume_.pdf' }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary btn--header"
+          >
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span class="resume-btn__label-desktop">Resume PDF</span>
+            <span class="resume-btn__label-mobile">Resume</span>
+          </a>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="18" x2="20" y2="18"/>
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <nav id="mobile-nav" class="mobile-nav" hidden aria-label="Mobile navigation">
+        <a
+          href="{{ root }}/index.html"
+          class="{% if active_page == 'home' %}is-active{% endif %}"
+          >Home</a
+        >
+        <a
+          href="{{ root }}/projects.html"
+          class="{% if active_page == 'projects' %}is-active{% endif %}"
+          >Projects</a
+        >
+        <a
+          href="{{ root }}/resume.html"
+          class="{% if active_page == 'resume' %}is-active{% endif %}"
+          >Experience</a
+        >
+        <a
+          href="{{ root }}/blog/index.html"
+          class="{% if active_page == 'blog' %}is-active{% endif %}"
+          >Writing</a
+        >
+      </nav>
     </header>
 
-    <main class="container" {% if main_style %}style="{{ main_style }}"{% endif %}>
+    <main id="{% block main_id %}main{% endblock %}" class="site-main">
       {% block content %}{% endblock %}
     </main>
 
     <footer id="contact" class="site-footer">
-      <div class="container">
-        <div>
-          <span class="footer-success">[READY]</span>
-          <span>{{ site.location if site else "Bengaluru, India" }} · Data &amp; Backend Engineering</span>
+      <div class="site-footer__inner">
+        <div class="site-footer__meta">
+          <span class="type-mono-sm text-primary"
+            >[READY] {{ site.location if site else "Bengaluru, India" }} · Data &amp; Backend Engineering</span
+          >
+          <a
+            href="mailto:{{ site.email if site else 'suchindra.formal@outlook.com' }}"
+            class="site-footer__email"
+            >{{ site.email if site else "suchindra.formal@outlook.com" }}</a
+          >
         </div>
-        <div class="footer-links">
-          <a href="mailto:{{ site.email if site else 'suchindra.formal@outlook.com' }}">{{ site.email if site else 'suchindra.formal@outlook.com' }}</a>
-          <a href="{{ site.github if site else 'https://github.com/dattskoushik' }}" target="_blank" rel="noopener noreferrer">[GitHub]</a>
-          <a href="{{ site.linkedin if site else 'https://linkedin.com/in/suchindrakoushik' }}" target="_blank" rel="noopener noreferrer">[LinkedIn]</a>
-          <a href="{{ root }}/{{ site.resume_pdf if site else 'assets/resume/resume_.pdf' }}" target="_blank" rel="noopener noreferrer">[Resume PDF]</a>
-          <a href="{{ root }}/personal.html" class="subtle-link">Personal</a>
-        </div>
-        <div>
-          &copy; {{ current_year if current_year else 2026 }} {{ site.name if site else "Suchindra Koushik" }}
+        <div class="site-footer__links">
+          <a
+            href="{{ site.github if site else 'https://github.com/dattskoushik' }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <a
+            href="{{ site.linkedin if site else 'https://linkedin.com/in/suchindrakoushik' }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn</a
+          >
+          <a
+            href="{{ root }}/{{ site.resume_pdf if site else 'assets/resume/resume_.pdf' }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="is-primary"
+            >Resume PDF</a
+          >
+          <span class="type-body-sm text-muted"
+            >&copy; {{ current_year if current_year else 2026 }} {{ site.name if site else "Suchindra Koushik" }}</span
+          >
         </div>
       </div>
     </footer>
