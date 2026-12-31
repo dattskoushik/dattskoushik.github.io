@@ -1,75 +1,49 @@
 {% extends "base.html" %}
-{% block head_extra %}
-<style>
-  .about-grid {
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-    gap: var(--space-lg);
-    margin-top: var(--space-md);
-  }
-  @media (max-width: 768px) {
-    .about-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
-{% endblock %}
 {% block content %}
-<section style="border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem;">
-  <div class="hero-header-row">
-    {% if has_profile_image %}
-    <img
-      src="{{ root }}/assets/images/profile.webp"
-      alt="{{ experience.full_name }}"
-      class="profile-avatar"
-    />
-    {% else %}
-    <div class="monogram-badge" aria-hidden="true">{{ experience.initials }}</div>
-    {% endif %}
-    <div>
-      <h1 style="margin: 0 0 0.25rem 0;">About</h1>
-      <p style="font-family: var(--font-mono); font-size: 0.95rem; color: var(--primary); margin: 0;">
-        {{ experience.headline }}
-      </p>
-    </div>
-  </div>
-</section>
-
-<div class="about-grid">
-  <div>
-    <p style="font-size: 1.1rem; color: var(--foreground); margin-top: 0;">
-      {{ experience.summary }}
-    </p>
-    {% for para in experience.about_paragraphs %}
-    <p style="color: var(--muted-foreground);">{{ para }}</p>
-    {% endfor %}
-
-    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.75rem;">
-      <a href="{{ root }}/projects.html" class="btn-solid">View Projects</a>
-      <a
-        href="{{ root }}/{{ experience.resume_pdf }}"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-outline"
-        >Download Resume PDF</a
-      >
-    </div>
-  </div>
-
-  <aside class="clean-card" style="align-self: start;">
-    <h2 class="tech-heading" style="margin-bottom: 1rem;">&gt; Core Stack</h2>
-    <dl style="margin: 0; display: flex; flex-direction: column; gap: 0.85rem;">
-      {% for group in experience.core_stack %}
-      <div>
-        <dt style="font-weight: 600; font-size: 0.85rem; color: var(--foreground);">
-          {{ group.category }}
-        </dt>
-        <dd style="margin: 0.2rem 0 0 0; font-size: 0.85rem; color: var(--muted-foreground);">
-          {{ group['items'] | join(", ") }}
-        </dd>
+<div class="page-container page-container--compact">
+  <section class="exp-intro-grid">
+    <div class="exp-intro-copy">
+      <div class="hero-header-row">
+        {% if has_profile_image %}
+        <img
+          src="{{ root }}/assets/images/profile.webp"
+          alt="{{ experience.full_name }}"
+          class="profile-avatar"
+        />
+        {% else %}
+        <div class="monogram-badge" aria-hidden="true">{{ experience.initials }}</div>
+        {% endif %}
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <h1 class="type-display">About</h1>
+          <span class="type-mono-sm text-primary">{{ experience.location }} · {{ experience.role_label }}</span>
+        </div>
       </div>
+
+      <p class="type-body-lg">{{ experience.summary }}</p>
+      {% for para in experience.about_paragraphs %}
+      <p class="type-body-md">{{ para }}</p>
       {% endfor %}
-    </dl>
-  </aside>
+
+      <div class="hero-actions">
+        <a href="{{ root }}/projects.html" class="btn btn--primary">View Projects</a>
+        <a href="{{ root }}/resume.html" class="btn btn--secondary">Experience &amp; Contact</a>
+      </div>
+    </div>
+
+    <aside class="surface-card tooling-card">
+      <div class="tooling-card__head">
+        <span class="type-mono-sm text-primary">CORE STACK</span>
+        <span class="type-mono-sm text-secondary">OVERVIEW</span>
+      </div>
+      <div class="tooling-card__list">
+        {% for group in experience.core_stack %}
+        <div class="tooling-card__group">
+          <span class="type-label-md text-muted">{{ group.category }}</span>
+          <p class="type-body-sm">{{ group['items'] | join(" · ") }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </aside>
+  </section>
 </div>
 {% endblock %}

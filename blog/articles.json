@@ -3,27 +3,36 @@
     {
       "slug": "batch-data-pipelines",
       "title": "Building Batch Data Pipelines",
+      "short_label": "Batch Pipelines",
+      "topic_label": "Pipeline Reliability",
       "date": "2024-01-15",
       "category": "Data Engineering",
       "excerpt": "Designing maintainable batch processing systems with idempotency, error handling, and monitoring.",
+      "pull_quote": "Idempotency means that applying an operation multiple times has the same result as applying it once: f(f(x)) = f(x). In data pipelines, this allows us to replay failed batches safely.",
       "tags": ["data-engineering", "python", "airflow"],
       "readTime": "8 min"
     },
     {
       "slug": "postgres-query-planning",
       "title": "PostgreSQL Query Planning Deep Dive",
+      "short_label": "Postgres Plan",
+      "topic_label": "Query Execution",
       "date": "2024-02-10",
       "category": "Databases",
       "excerpt": "Understanding how PostgreSQL's query planner works and how to optimize your queries.",
+      "pull_quote": "Postgres maintains a histogram and most common values (MCV) list for every column in pg_statistic. If you disable autovacuum, statistics get stale, and the planner starts making terrible decisions (like Nested Looping two massive tables).",
       "tags": ["postgresql", "sql", "performance"],
       "readTime": "12 min"
     },
     {
       "slug": "python-performance",
       "title": "Python Performance Optimization Patterns",
+      "short_label": "Python Perf",
+      "topic_label": "CPython Internals",
       "date": "2024-03-05",
       "category": "Backend Engineering",
       "excerpt": "Practical techniques for making Python applications faster without premature optimization.",
+      "pull_quote": "No amount of Cython or optimizations will fix an O(N^2) algorithm. Changing blocked to a set reduced the complexity to O(N) — runtime dropped from 30 seconds to 15 milliseconds. Data structures matter more than language speed.",
       "tags": ["python", "performance", "profiling"],
       "readTime": "10 min"
     }

@@ -1,180 +1,208 @@
 {% extends "base.html" %}
+{% block main_id %}home{% endblock %}
 {% block content %}
-<section class="hero-section">
-  <div class="hero-header-row">
-    {% if has_profile_image %}
-    <img
-      src="{{ root }}/assets/images/profile.webp"
-      alt="{{ experience.full_name }}"
-      class="profile-avatar"
-    />
-    {% else %}
-    <div class="monogram-badge" aria-hidden="true">{{ experience.initials }}</div>
-    {% endif %}
-    <div>
-      <h1 style="font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 700; line-height: 1.1; margin: 0 0 0.35rem 0;">
-        {{ experience.name }}
-      </h1>
-      <p style="font-family: var(--font-mono); font-size: 1rem; color: var(--primary); margin: 0;">
-        {{ experience.headline }}
-      </p>
+<div class="page-container">
+  <!-- Hero Section: Positioning + Core Tooling Stack -->
+  <section class="hero-grid">
+    <div class="hero-copy">
+      <span class="pill-badge">
+        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>{{ experience.location }} · Data &amp; Backend Engineering</span>
+      </span>
+
+      <h1 class="type-display">Data &amp; backend pipelines built for clean reruns and clear failure paths.</h1>
+
+      <p class="type-body-lg hero-lead">{{ experience.summary }}</p>
+
+      <div class="hero-actions">
+        <a href="{{ root }}/projects.html" class="btn btn--primary">View Systems &amp; Projects</a>
+        <a href="{{ root }}/resume.html" class="btn btn--secondary">Experience &amp; Stack</a>
+      </div>
     </div>
-  </div>
 
-  <p style="font-size: 1.075rem; color: var(--muted-foreground); max-width: 52rem; margin: 0 0 1.5rem 0;">
-    {{ experience.summary }}
-  </p>
+    <aside class="surface-card tooling-card" aria-label="Core tooling and stack">
+      <div class="tooling-card__head">
+        <span class="type-mono-sm text-muted">CORE TOOLING</span>
+        <span class="type-mono-sm text-secondary">BATCH &amp; STREAMING</span>
+      </div>
 
-  <div class="tag-row" style="margin-bottom: 2rem">
-    {% for tag in experience.hero_tags %}
-    <span class="chip">[ {{ tag }} ]</span>
-    {% endfor %}
-  </div>
-
-  <div style="display: flex; gap: 1rem; flex-wrap: wrap">
-    <a href="{{ root }}/projects.html" class="btn-solid">View Systems &amp; Post-Mortems</a>
-    <a href="{{ root }}/resume.html" class="btn-outline">Experience &amp; Stack</a>
-    <a
-      href="{{ root }}/{{ experience.resume_pdf }}"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn-outline"
-      >Resume PDF &darr;</a
-    >
-  </div>
-</section>
-
-<section id="engineering" class="section-spacing">
-  <h2 class="section-heading">How I Design Data Systems</h2>
-  <div class="grid-3-col">
-    {% for item in experience.principles %}
-    <article class="card">
-      <h3 style="font-size: 1.15rem; margin: 0 0 0.6rem 0">{{ item.title }}</h3>
-      <p style="color: var(--muted-foreground); font-size: 0.92rem; margin: 0;">
-        {{ item.description }}
-      </p>
-    </article>
-    {% endfor %}
-  </div>
-</section>
-
-<section id="projects" class="section-spacing">
-  <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1.5rem;">
-    <h2 style="font-size: 1.75rem; font-weight: 700; margin: 0;">Selected Case Studies</h2>
-    <a href="{{ root }}/projects.html" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--primary); text-decoration: none;">All {{ total_projects }} projects &rarr;</a>
-  </div>
-  <div class="grid-2-col">
-    {% for project in featured_projects %}
-    <article class="clean-card" style="display: flex; flex-direction: column; gap: 0.85rem;">
-      <div class="tag-row">
-        {% for tech in project.stack %}
-        <span class="chip">{{ tech }}</span>
+      <div class="tooling-card__list">
+        {% for group in experience.core_stack[:4] %}
+        <div class="tooling-card__group">
+          <span class="type-label-md text-muted">{{ group.category }}</span>
+          <p class="type-body-md">{{ group['items'] | join(" · ") }}</p>
+        </div>
         {% endfor %}
       </div>
-      <h3 style="font-size: 1.3rem; margin: 0;">{{ project.title }}</h3>
-      <p style="font-size: 0.9rem; color: var(--muted-foreground); margin: 0;">
-        <strong style="color: var(--foreground)">Problem:</strong> {{ project.problem }}
-      </p>
-      <p style="font-size: 0.9rem; color: var(--muted-foreground); margin: 0;">
-        <strong style="color: var(--foreground)">Failure Mode Handled:</strong> {{ project.failure_mode_handled }}
-      </p>
-      <p style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--primary); margin: 0;">
-        Benchmark: {{ project.benchmark }}
-      </p>
-      <div style="margin-top: auto; padding-top: 0.5rem">
-        <a href="{{ root }}/projects.html#{{ project.slug }}" class="btn-outline">Read Architecture &rarr;</a>
-      </div>
-    </article>
-    {% endfor %}
-  </div>
-</section>
+    </aside>
+  </section>
 
-<section id="skills" class="section-spacing">
-  <h2 class="section-heading">Core Stack</h2>
-  <div class="grid-3-col">
-    {% for group in experience.core_stack %}
-    <div class="clean-card">
-      <h3 class="tech-heading">&gt; {{ group.category }}</h3>
-      <p style="color: var(--muted-foreground); font-size: 0.9rem; margin: 0;">
-        {{ group['items'] | join(" · ") }}
-      </p>
-    </div>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="section-spacing">
-  <h2 class="section-heading">Code Patterns</h2>
-  <div class="grid-2-col">
-    <div class="clean-card" style="background: var(--code-bg)">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-        <h3 class="code-heading">&gt; SQL: 7-Day Rolling Window (CTE)</h3>
-        <a href="{{ experience.github }}" target="_blank" rel="noopener noreferrer" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-foreground); text-decoration: none;">GitHub &rarr;</a>
+  <!-- Selected Architecture Projects (Interactive Tab Switcher) -->
+  <section id="projects" class="section-block">
+    <div class="section-head">
+      <div class="section-head__copy">
+        <h2 class="type-headline-lg">Selected Architecture Projects</h2>
+        <p class="type-body-md text-muted">Hands-on systems built to explore schema validation, restart safety, and format decoupling.</p>
       </div>
-      <pre class="code-block" style="border: none; padding: 0;"><code>WITH daily_sales AS (
-    SELECT
-        date_trunc('day', created_at) AS sale_date,
-        SUM(amount) AS total_amount
-    FROM sales_fact
-    WHERE created_at &gt;= current_date - interval '30 days'
-    GROUP BY 1
-)
-SELECT
-    sale_date,
-    total_amount,
-    AVG(total_amount) OVER (
-        ORDER BY sale_date
-        ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
-    ) AS rolling_7d_avg
-FROM daily_sales;</code></pre>
+      <a href="{{ root }}/projects.html" class="section-link">All {{ total_projects }} projects &rarr;</a>
     </div>
 
-    <div class="clean-card" style="background: var(--code-bg)">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-        <h3 class="code-heading">&gt; Python: Idempotent PostgreSQL Upsert</h3>
-        <a href="{{ experience.github }}" target="_blank" rel="noopener noreferrer" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-foreground); text-decoration: none;">GitHub &rarr;</a>
+    <div class="case-switcher">
+      <div role="tablist" aria-label="Featured projects" class="segmented-tabs">
+        {% for project in featured_projects %}
+        <button
+          type="button"
+          role="tab"
+          id="tab-{{ project.slug }}"
+          aria-selected="{{ 'true' if loop.first else 'false' }}"
+          aria-controls="panel-{{ project.slug }}"
+          tabindex="{{ '0' if loop.first else '-1' }}"
+          class="segmented-tab case-tab"
+        >
+          <span class="segmented-tab__icon" aria-hidden="true">
+            {% if 'lakehouse' in project.slug or 'etl' in project.slug %}
+            {% if 'healthcare' in project.slug %}
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6v4"/><path d="M14 14h-4"/><path d="M14 18h-4"/><path d="M14 8h-4"/>
+              <path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/>
+              <path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/>
+            </svg>
+            {% else %}
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M3 5v14a9 3 0 0 0 18 0V5"/>
+              <path d="M3 12a9 3 0 0 0 18 0"/>
+            </svg>
+            {% endif %}
+            {% else %}
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+              <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+              <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+            </svg>
+            {% endif %}
+          </span>
+          <span>{{ project.tab_label }}</span>
+        </button>
+        {% endfor %}
       </div>
-      <pre class="code-block" style="border: none; padding: 0;"><code>def load_data_idempotent(
-    df: pd.DataFrame, table_name: str, engine: Engine
-) -&gt; None:
-    """Upserts rows atomically so retries never duplicate data."""
-    with engine.begin() as conn:
-        df.to_sql("temp_stage", conn, if_exists="replace", index=False)
-        upsert_sql = text(f"""
-            INSERT INTO {table_name}
-            SELECT * FROM temp_stage
-            ON CONFLICT (id) DO UPDATE
-            SET updated_at = EXCLUDED.updated_at,
-                value = EXCLUDED.value;
-        """)
-        conn.execute(upsert_sql)</code></pre>
-    </div>
-  </div>
-</section>
 
-<section class="section-spacing" style="margin-bottom: 0">
-  <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1.5rem;">
-    <h2 style="font-size: 1.75rem; font-weight: 700; margin: 0;">Recent Writing</h2>
-    <a href="{{ root }}/blog/index.html" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--primary); text-decoration: none;">All articles &rarr;</a>
-  </div>
-  <div class="grid-2-col">
-    {% for article in recent_articles %}
-    <a
-      href="{{ root }}/blog/{{ article.slug }}.html"
-      class="clean-card"
-      style="text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem;"
-    >
-      <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-foreground);">
-        {{ article.category }} · {{ article.date }} · {{ article.readTime }}
+      {% for project in featured_projects %}
+      <div
+        role="tabpanel"
+        id="panel-{{ project.slug }}"
+        aria-labelledby="tab-{{ project.slug }}"
+        tabindex="0"
+        class="case-panel"
+        {% if not loop.first %}hidden{% endif %}
+      >
+        <div class="case-panel__main">
+          <div class="chip-row">
+            {% for tech in project.stack[:5] %}
+            <span class="stack-chip">{{ tech }}</span>
+            {% endfor %}
+          </div>
+
+          <h3 class="type-headline-md">{{ project.title }}</h3>
+
+          <div class="case-panel__copy">
+            <p class="type-body-md">
+              <strong class="text-strong">Problem:</strong> {{ project.problem }}
+            </p>
+            <p class="type-body-md">
+              <strong class="text-strong">Approach:</strong> {{ project.failure_mode_handled }}
+            </p>
+          </div>
+
+          <div class="case-panel__cta">
+            <a href="{{ root }}/projects.html#{{ project.slug }}" class="section-link">Read Architecture &rarr;</a>
+          </div>
+        </div>
+
+        <div class="case-panel__callout">
+          <span class="type-mono-sm text-secondary">{{ project.callout_label }}</span>
+          <div class="case-panel__callout-body">
+            <p class="type-body-md">{{ project.architecture }}</p>
+            <p class="type-body-sm text-muted">{{ project.benchmark }}</p>
+          </div>
+          <div class="card-divider-top type-mono-sm text-muted">
+            {{ project.stack[:3] | join(" · ") }}
+          </div>
+        </div>
       </div>
-      <h3 style="font-size: 1.25rem; margin: 0; color: var(--foreground);">
-        {{ article.title }}
-      </h3>
-      <p style="font-size: 0.9rem; color: var(--muted-foreground); margin: 0;">
-        {{ article.excerpt }}
-      </p>
-    </a>
-    {% endfor %}
-  </div>
-</section>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Writing & Technical Notes -->
+  <section id="writing" class="section-block">
+    <div class="section-head">
+      <div class="section-head__copy">
+        <h2 class="type-headline-lg">Writing &amp; Technical Notes</h2>
+        <p class="type-body-md text-muted">Long-form notes written from first principles after studying internals and documentation.</p>
+      </div>
+      <a href="{{ root }}/blog/index.html" class="section-link">All articles &rarr;</a>
+    </div>
+
+    <div class="writing-grid">
+      {% for article in recent_articles %}
+      <a href="{{ root }}/blog/index.html#{{ article.slug }}" class="surface-card surface-card--interactive">
+        <div class="writing-card__body">
+          <span class="type-mono-sm text-secondary tabular-nums">{{ article.category }} · {{ article.date }} · {{ article.readTime }} read</span>
+          <h3 class="type-headline-md">{{ article.title }}</h3>
+          <p class="type-body-md text-muted">{{ article.excerpt }}</p>
+          {% if article.pull_quote %}
+          <blockquote class="quote-box">&ldquo;{{ article.pull_quote }}&rdquo;</blockquote>
+          {% endif %}
+        </div>
+        <span class="type-label-lg text-primary">Read full note &rarr;</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block footer_scripts %}
+<script>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll(".case-tab"));
+    const panels = Array.from(document.querySelectorAll(".case-panel"));
+    if (!tabs.length) return;
+
+    function activateTab(nextTab) {
+      tabs.forEach((tab) => {
+        const selected = tab === nextTab;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.setAttribute("tabindex", selected ? "0" : "-1");
+      });
+      panels.forEach((panel) => {
+        if (panel.id === nextTab.getAttribute("aria-controls")) {
+          panel.removeAttribute("hidden");
+        } else {
+          panel.setAttribute("hidden", "");
+        }
+      });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        let targetIdx = null;
+        if (event.key === "ArrowRight") targetIdx = (idx + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") targetIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") targetIdx = 0;
+        else if (event.key === "End") targetIdx = tabs.length - 1;
+        if (targetIdx !== null) {
+          event.preventDefault();
+          activateTab(tabs[targetIdx]);
+          tabs[targetIdx].focus();
+        }
+      });
+    });
+  })();
+</script>
 {% endblock %}

@@ -1,132 +1,119 @@
 {% extends "base.html" %}
-{% block head_extra %}
-<style>
-  .resume-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 1.5rem;
-    margin-bottom: 2.5rem;
-  }
-  .role-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-  }
-  .stack-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--border);
-  }
-  @media (min-width: 768px) {
-    .stack-row {
-      grid-template-columns: 1fr 2.5fr;
-      gap: 1rem;
-    }
-  }
-  .stack-row:last-child {
-    border-bottom: none;
-  }
-</style>
-{% endblock %}
 {% block content %}
-<header class="resume-header">
-  <div style="max-width: 46rem;">
-    <h1 style="margin: 0 0 0.25rem 0;">{{ experience.full_name }}</h1>
-    <p style="font-family: var(--font-mono); color: var(--primary); margin: 0 0 0.65rem 0;">
-      {{ experience.headline }}
-    </p>
-    <p style="color: var(--muted-foreground); font-size: 0.95rem; margin: 0 0 0.75rem 0;">
-      {{ experience.summary }}
-    </p>
-    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted-foreground);">
-      <span>{{ experience.location }}</span>
-      <span>•</span>
-      <a href="mailto:{{ experience.email }}" style="color: inherit;">{{ experience.email }}</a>
-      <span>•</span>
-      <a href="{{ experience.linkedin }}" target="_blank" rel="noopener noreferrer" style="color: inherit;">LinkedIn</a>
-      <span>•</span>
-      <a href="{{ experience.github }}" target="_blank" rel="noopener noreferrer" style="color: inherit;">GitHub</a>
-    </div>
-  </div>
-  <a
-    href="{{ root }}/{{ experience.resume_pdf }}"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="btn-solid"
-    >Download PDF &darr;</a
-  >
-</header>
+<div class="page-container">
+  <!-- About & Positioning Intro + Direct Contact Card -->
+  <section class="exp-intro-grid">
+    <div class="exp-intro-copy">
+      <span class="pill-badge">
+        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>{{ experience.location }} · Data &amp; Backend Engineering</span>
+      </span>
 
-<section class="section-spacing">
-  <h2 class="section-heading">Experience</h2>
-  <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-    {% for role in experience.roles %}
-    <article class="card">
-      <div class="role-header">
-        <h3 style="margin: 0; font-size: 1.25rem;">
-          {{ role.title }} <span style="color: var(--primary);">@ {{ role.company }}</span>
-          {% if role.location %}
-          <span style="font-weight: 400; font-size: 0.9rem; color: var(--muted-foreground);">· {{ role.location }}</span>
-          {% endif %}
-        </h3>
-        <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted-foreground);">
-          {{ role.period }}
-        </span>
-      </div>
-      <ul style="margin: 0; padding-left: 1.25rem; color: var(--muted-foreground); font-size: 0.93rem;">
-        {% for bullet in role.highlights %}
-        <li style="margin-bottom: 0.45rem;">{{ bullet }}</li>
-        {% endfor %}
-      </ul>
-    </article>
-    {% endfor %}
-  </div>
-</section>
+      <h1 class="type-display">Experience, Engineering Approach &amp; Contact</h1>
 
-<section class="section-spacing">
-  <h2 class="section-heading">Core Stack</h2>
-  <div class="card">
-    {% for group in experience.core_stack %}
-    <div class="stack-row">
-      <div style="font-weight: 600; color: var(--foreground); font-size: 0.9rem;">
-        {{ group.category }}
-      </div>
-      <div class="tag-row">
-        {% for item in group['items'] %}
-        <span class="chip">{{ item }}</span>
-        {% endfor %}
-      </div>
-    </div>
-    {% endfor %}
-  </div>
-</section>
+      <p class="type-body-lg">{{ experience.summary }}</p>
 
-<section class="section-spacing" style="margin-bottom: 0;">
-  <h2 class="section-heading">Education</h2>
-  <div style="display: flex; flex-direction: column; gap: 1rem;">
-    {% for edu in experience.education %}
-    <div class="card">
-      <div class="role-header" style="margin-bottom: 0.25rem;">
-        <h3 style="margin: 0; font-size: 1.1rem;">{{ edu.degree }}</h3>
-        <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted-foreground);">
-          {{ edu.period }}
-        </span>
-      </div>
-      <div style="color: var(--primary); font-size: 0.92rem;">{{ edu.institution }}</div>
-      {% if edu.details %}
-      <div style="color: var(--muted-foreground); font-size: 0.85rem; margin-top: 0.2rem;">{{ edu.details }}</div>
+      {% if experience.about_paragraphs %}
+      <p class="type-body-md">{{ experience.about_paragraphs[0] }}</p>
       {% endif %}
     </div>
-    {% endfor %}
-  </div>
-</section>
+
+    <aside class="surface-card contact-card" aria-label="Direct contact">
+      <div class="contact-card__head">
+        <span class="type-mono-sm text-primary">DIRECT CONTACT</span>
+        <span class="type-mono-sm text-secondary">[OPEN TO ROLES]</span>
+      </div>
+
+      <div class="contact-card__field">
+        <span class="type-label-md text-muted">Email</span>
+        <a href="mailto:{{ experience.email }}" class="type-body-md text-primary" style="text-decoration: none;">{{ experience.email }}</a>
+      </div>
+
+      <div class="contact-card__field">
+        <span class="type-label-md text-muted">Location</span>
+        <span class="type-body-md">{{ experience.location }} (Remote / Hybrid)</span>
+      </div>
+
+      <div class="contact-card__links">
+        <a href="{{ experience.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="{{ experience.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="{{ root }}/{{ experience.resume_pdf }}" target="_blank" rel="noopener noreferrer" class="is-primary">Resume PDF</a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Experience Timeline -->
+  <section class="section-block">
+    <div class="section-head section-head--stack">
+      <h2 class="type-headline-lg">Experience &amp; Engineering Focus</h2>
+      <p class="type-body-md text-muted">Production data engineering, backend API development, and warehouse modeling.</p>
+    </div>
+
+    <div class="roles-list">
+      {% for role in experience.roles %}
+      <article class="surface-card role-card">
+        <div class="role-card__head">
+          <h3 class="type-headline-md">{{ role.title }} · {{ role.company }}</h3>
+          <span class="type-mono-sm text-secondary">{{ role.period | upper }}{% if role.location %} · {{ role.location | upper }}{% endif %}</span>
+        </div>
+
+        <ul class="role-bullets type-body-md">
+          {% for bullet in role.highlights %}
+          <li>{{ bullet }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Engineering Principles (3 Cards) -->
+  <section class="section-block">
+    <div class="section-head section-head--stack">
+      <h2 class="type-headline-lg">How I Approach Data Systems</h2>
+    </div>
+
+    <div class="principles-grid">
+      {% for item in experience.principles %}
+      <article class="surface-card principle-card">
+        <span class="type-mono-sm text-primary">{{ "%02d" | format(loop.index) }} · {{ item.kicker if item.kicker else ("SAFE RETRIES" if loop.index == 1 else ("VALIDATION" if loop.index == 2 else "CLARITY")) }}</span>
+        <h3 class="type-title-lg">{{ item.title }}</h3>
+        <p class="type-body-md text-muted">{{ item.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Complete Core Stack & Systems Architecture -->
+  <section class="section-block">
+    <h2 class="type-headline-md">Core Stack &amp; Systems Architecture</h2>
+    <div class="divided-table">
+      {% for group in experience.core_stack %}
+      <div class="divided-table__row">
+        <span class="type-mono-sm text-primary">{{ group.category }}</span>
+        <span class="type-body-md">{{ group['items'] | join(" · ") }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="section-block">
+    <h2 class="type-headline-md">Education</h2>
+    <div class="divided-table">
+      {% for edu in experience.education %}
+      <div class="edu-row">
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <span class="type-title-md">{{ edu.degree }}</span>
+          <span class="type-body-sm text-muted">{{ edu.institution }}{% if edu.details %} · {{ edu.details }}{% endif %}</span>
+        </div>
+        <span class="type-mono-sm text-secondary">{{ edu.period | upper }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
 {% endblock %}
